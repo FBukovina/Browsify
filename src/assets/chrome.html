@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="graphite" data-density="cozy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browsify</title>
+  <link rel="stylesheet" href="browsify://app/theme.css" />
+  <link rel="stylesheet" href="browsify://app/chrome.css" />
+</head>
+<body>
+  <div class="shell">
+    <div class="toolbar">
+      <div class="nav-group">
+        <button id="back-btn" title="Back">←</button>
+        <button id="forward-btn" title="Forward">→</button>
+        <button id="reload-btn" title="Reload">↻</button>
+        <button id="home-btn" title="Home">⌂</button>
+      </div>
+      <form id="address-form" class="address-form">
+        <input id="address-input" type="text" placeholder="Search the web or enter an address" autocomplete="off" />
+      </form>
+      <div class="action-group">
+        <button id="bookmark-btn" title="Bookmark">☆</button>
+        <button id="bookmarks-btn" title="Bookmarks">☰</button>
+        <button id="settings-btn" title="Settings">⚙</button>
+        <button id="new-tab-btn" title="New tab">＋</button>
+      </div>
+    </div>
+    <div class="tabs-row">
+      <div id="tabs" class="tabs"></div>
+    </div>
+  </div>
+  <script src="browsify://app/chrome.js"></script>
+</body>
+</html>

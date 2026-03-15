@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="graphite" data-density="cozy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bookmarks</title>
+  <link rel="stylesheet" href="browsify://app/theme.css" />
+  <link rel="stylesheet" href="browsify://app/internal.css" />
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Library</p>
+        <h1>Bookmarks</h1>
+        <p>Saved pages stay quick to browse, open, and trim down whenever you want.</p>
+      </div>
+      <div class="pill">Internal page</div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="hero-copy">
+          <p class="eyebrow">Saved Pages</p>
+          <h2>Your bookmark collection</h2>
+          <p>Use the star in the toolbar to save whatever you are reading right now.</p>
+        </div>
+      </div>
+      <div id="bookmark-list" class="bookmark-grid list"></div>
+    </section>
+  </div>
+
+  <script>
+    const send = (kind, payload = {}) => window.ipc.postMessage(JSON.stringify({ kind, ...payload }));
+
+    function applyAppearance(appearance) {
+      document.documentElement.dataset.theme = appearance?.theme || 'graphite';
+      document.documentElement.dataset.density = appearance?.chrome_density || 'cozy';
+    }
+
+    window.BrowsifyBookmarks = {
+      populate(data) {
+        applyAppearance(data.appearance);
+
+        const host = document.getElementById('bookmark-list');
+        host.innerHTML = '';
+
+        if (!data.bookmarks.length) {
+          host.innerHTML = '<div class="empty-state">No bookmarks yet. Use the ☆ button in the toolbar to save the current page.</div>';
+          return;
+        }
+
+        data.bookmarks.forEach((bookmark) => {
+          const item = document.createElement('article');
+          item.className = 'bookmark-card';
+          const copy = document.createElement('div');
+          copy.className = 'hero-copy';
+
+          const title = document.createElement('strong');
+          title.textContent = bookmark.title || 'Untitled bookmark';
+
+          const url = document.createElement('p');
+          url.className = 'bookmark-url';
+          url.textContent = bookmark.url;
+
+          const controls = document.createElement('div');
+          controls.className = 'bookmark-actions';
+
+          const open = document.createElement('button');
+          open.type = 'button';
+          open.textContent = 'Open';
+          open.addEventListener('click', () => send('open-url', { url: bookmark.url }));
+
+          const remove = document.createElement('button');
+          remove.type = 'button';
+          remove.className = 'secondary';
+          remove.textContent = 'Remove';
+          remove.addEventListener('click', () => send('remove-bookmark', { id: bookmark.id }));
+
+          copy.appendChild(title);
+          copy.appendChild(url);
+          controls.appendChild(open);
+          controls.appendChild(remove);
+          item.appendChild(copy);
+          item.appendChild(controls);
+          host.appendChild(item);
+        });
+      }
+    };
+
+    send('request-bookmarks');
+  </script>
+</body>
+</html>

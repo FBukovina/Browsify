@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="graphite" data-density="cozy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Browsify Start</title>
+  <link rel="stylesheet" href="browsify://app/theme.css" />
+  <link rel="stylesheet" href="browsify://app/internal.css" />
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Start Page</p>
+        <h1>Welcome to Browsify</h1>
+        <p>A fast, lightweight browser shell built with Rust and WebKit, now with themes and a more customizable start page.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="open-settings-btn" type="button">Open settings</button>
+        <button id="open-bookmarks-btn" type="button" class="secondary">Open bookmarks</button>
+      </div>
+    </section>
+
+    <section id="summary-section" class="section">
+      <div class="section-header">
+        <div class="hero-copy">
+          <p class="eyebrow">Overview</p>
+          <h2>Start page cards</h2>
+          <p>Show just the bits you want to see every time a new tab opens.</p>
+        </div>
+      </div>
+      <div id="summary-grid" class="summary-grid"></div>
+    </section>
+
+    <section id="bookmarks-section" class="section">
+      <div class="section-header">
+        <div class="hero-copy">
+          <p class="eyebrow">Shortcuts</p>
+          <h2>Bookmarks</h2>
+          <p>Open saved pages directly from your start page.</p>
+        </div>
+      </div>
+      <div id="bookmark-grid" class="bookmark-grid"></div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="hero-copy">
+          <p class="eyebrow">Inside Browsify</p>
+          <h2>About, privacy, and creator</h2>
+          <p>Learn what the browser is for, how it handles privacy, and who is building it.</p>
+        </div>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <p class="eyebrow">About</p>
+          <strong>About Browsify</strong>
+          <p>See the lightweight browser story, the core features, and the design direction.</p>
+          <button type="button" class="secondary" data-open-url="browsify://app/about">Open about</button>
+        </article>
+        <article class="info-card">
+          <p class="eyebrow">Privacy</p>
+          <strong>Privacy</strong>
+          <p>Read what Browsify stores locally, what it does not include, and the limits of browser privacy.</p>
+          <button type="button" class="secondary" data-open-url="browsify://app/privacy">Open privacy</button>
+        </article>
+        <article class="info-card">
+          <p class="eyebrow">Creator</p>
+          <strong>Creator</strong>
+          <p>Meet the person behind Browsify and the product ideas shaping the browser.</p>
+          <button type="button" class="secondary" data-open-url="browsify://app/creator">Open creator</button>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const send = (kind, payload = {}) => window.ipc.postMessage(JSON.stringify({ kind, ...payload }));
+
+    function applyAppearance(appearance) {
+      document.documentElement.dataset.theme = appearance?.theme || 'graphite';
+      document.documentElement.dataset.density = appearance?.chrome_density || 'cozy';
+    }
+
+    function summaryCard(title, description) {
+      const card = document.createElement('article');
+      card.className = 'summary-card';
+
+      const strong = document.createElement('strong');
+      strong.textContent = title;
+
+      const text = document.createElement('p');
+      text.textContent = description;
+
+      card.appendChild(strong);
+      card.appendChild(text);
+      return card;
+    }
+
+    function bookmarkCard(bookmark) {
+      const card = document.createElement('article');
+      card.className = 'bookmark-card';
+
+      const copy = document.createElement('div');
+      copy.className = 'hero-copy';
+
+      const title = document.createElement('strong');
+      title.textContent = bookmark.title || 'Untitled bookmark';
+
+      const url = document.createElement('p');
+      url.className = 'bookmark-url';
+      url.textContent = bookmark.url;
+
+      copy.appendChild(title);
+      copy.appendChild(url);
+
+      const open = document.createElement('button');
+      open.type = 'button';
+      open.textContent = 'Open';
+      open.addEventListener('click', () => send('open-url', { url: bookmark.url }));
+
+      card.appendChild(copy);
+      card.appendChild(open);
+      return card;
+    }
+
+    window.BrowsifyStart = {
+      populate(data) {
+        applyAppearance(data.settings.appearance);
+
+        const summarySection = document.getElementById('summary-section');
+        const summaryGrid = document.getElementById('summary-grid');
+        const bookmarksSection = document.getElementById('bookmarks-section');
+        const bookmarkGrid = document.getElementById('bookmark-grid');
+        const startPage = data.settings.start_page || {};
+
+        summaryGrid.innerHTML = '';
+
+        if (startPage.show_quick_tips) {
+          summaryGrid.appendChild(summaryCard(
+            'Quick Tips',
+            'Use the address bar to search or jump straight to a URL. Tabs open with ＋ and save with ☆.'
+          ));
+        }
+
+        if (startPage.show_homepage_card) {
+          summaryGrid.appendChild(summaryCard('Homepage', data.settings.homepage));
+        }
+
+        if (startPage.show_search_engine_card) {
+          summaryGrid.appendChild(summaryCard('Search Engine', data.settings.search_engine_label));
+        }
+
+        summarySection.style.display = summaryGrid.children.length ? '' : 'none';
+
+        bookmarksSection.style.display = startPage.show_bookmarks ? '' : 'none';
+        bookmarkGrid.innerHTML = '';
+        bookmarkGrid.className = `bookmark-grid${startPage.bookmarks_layout === 'list' ? ' list' : ''}`;
+
+        if (!startPage.show_bookmarks) {
+          return;
+        }
+
+        if (!data.bookmarks.length) {
+          bookmarkGrid.innerHTML = '<div class="empty-state">No bookmarks yet. Save a page with ☆ and it will show up here.</div>';
+          return;
+        }
+
+        data.bookmarks.forEach((bookmark) => {
+          bookmarkGrid.appendChild(bookmarkCard(bookmark));
+        });
+      }
+    };
+
+    document.getElementById('open-settings-btn').addEventListener('click', () => send('open-settings'));
+    document.getElementById('open-bookmarks-btn').addEventListener('click', () => send('open-bookmarks'));
+    document.querySelectorAll('[data-open-url]').forEach((button) => {
+      button.addEventListener('click', () => send('open-url', { url: button.dataset.openUrl }));
+    });
+
+    send('request-start-data');
+  </script>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="graphite" data-density="cozy">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Settings</title>
+  <link rel="stylesheet" href="browsify://app/theme.css" />
+  <link rel="stylesheet" href="browsify://app/internal.css" />
+</head>
+<body>
+  <div class="container">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Customize Browsify</p>
+        <h1>Settings</h1>
+        <p>Keep Browsify lightweight while tuning the chrome, the internal pages, and the start page layout.</p>
+      </div>
+      <div class="hero-actions">
+        <button id="save-btn" type="button">Save changes</button>
+        <button id="reset-customization-btn" type="button" class="secondary">Reset customization</button>
+        <button id="open-bookmarks-btn" type="button" class="ghost">Open bookmarks</button>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="hero-copy">
+          <p class="eyebrow">General</p>
+          <h2>Browser preferences</h2>
+          <p>These stay save-to-apply so browsing behavior remains predictable.</p>
+        </div>
+      </div>
+      <div class="field-grid">
+        <div class="field full">
+          <label for="homepage">Homepage</label>
+          <input id="homepage" type="text" placeholder="browsify://app/start or https://example.com" />
+        </div>
+        <div class="field">
+          <label for="search-engine">Search engine</label>
+          <select id="search-engine">
+            <option value="google">Google</option>
+            <option value="duck-duck-go">DuckDuckGo</option>
+            <option value="brave">Brave</option>
+            <option value="bing">Bing</option>
+          </select>
+        </div>
+        <div class="toggle">
+          <div class="toggle-copy">
+            <strong>Ad blocking</strong>
+            <p>Block common ad hosts during browsing with the built-in ruleset.</p>
+          </div>
+          <input id="adblock-enabled" type="checkbox" />
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="hero-copy">
+          <p class="eyebrow">Appearance</p>
+          <h2>Theme and chrome density</h2>
+          <p>Theme and density preview immediately across the toolbar and internal pages, but only persist after save.</p>
+        </div>
+      </div>
+      <div id="theme-options" class="theme-grid"></div>
+      <div class="setting-row" style="margin-top: 18px;">
+        <div class="hero-copy">
+          <h3>Chrome density</h3>
+          <p>Compact trims spacing while Cozy keeps the current relaxed feel.</p>
+        </div>
+        <div class="segmented" id="density-options">
+          <button type="button" class="segment" data-density="compact">Compact</button>
+          <button type="button" class="segment" data-density="cozy">Cozy</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="hero-copy">
+          <p class="eyebrow">Start Page</p>
+          <h2>Layout controls</h2>
+          <p>Preview which cards appear and whether bookmarks are shown as a grid or a compact list.</p>
+        </div>
+      </div>
+      <div class="settings-list">
+        <label class="toggle">
+          <div class="toggle-copy">
+            <strong>Quick tips card</strong>
+            <p>Show or hide the keyboard and navigation tips panel.</p>
+          </div>
+          <input id="show-quick-tips" type="checkbox" />
+        </label>
+        <label class="toggle">
+          <div class="toggle-copy">
+            <strong>Homepage card</strong>
+            <p>Show the current homepage on the start page.</p>
+          </div>
+          <input id="show-homepage-card" type="checkbox" />
+        </label>
+        <label class="toggle">
+          <div class="toggle-copy">
+            <strong>Search engine card</strong>
+            <p>Show the active search engine on the start page.</p>
+          </div>
+          <input id="show-search-engine-card" type="checkbox" />
+        </label>
+        <label class="toggle">
+          <div class="toggle-copy">
+            <strong>Bookmarks section</strong>
+            <p>Hide bookmarks entirely or keep them on the start page.</p>
+          </div>
+          <input id="show-bookmarks" type="checkbox" />
+        </label>
+        <div class="setting-row">
+          <div class="hero-copy">
+            <h3>Bookmarks layout</h3>
+            <p>Switch between a roomy grid and a more compact vertical list.</p>
+          </div>
+          <div class="segmented" id="bookmark-layout-options">
+            <button type="button" class="segment" data-layout="grid">Grid</button>
+            <button type="button" class="segment" data-layout="list">List</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="section-header">
+        <div class="hero-copy">
+          <p class="eyebrow">Information</p>
+          <h2>About, privacy, and creator</h2>
+          <p>Open the built-in pages that explain what Browsify is, how privacy works here, and who is behind the project.</p>
+        </div>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <p class="eyebrow">About</p>
+          <strong>About Browsify</strong>
+          <p>Read the browser overview, the lightweight feature set, and the reasoning behind the design.</p>
+          <button type="button" class="secondary" data-open-url="browsify://app/about">Open about</button>
+        </article>
+        <article class="info-card">
+          <p class="eyebrow">Privacy</p>
+          <strong>Privacy</strong>
+          <p>See what Browsify stores locally and what still depends on the websites you visit.</p>
+          <button type="button" class="secondary" data-open-url="browsify://app/privacy">Open privacy</button>
+        </article>
+        <article class="info-card">
+          <p class="eyebrow">Creator</p>
+          <strong>Creator</strong>
+          <p>Learn about the creator and the product philosophy guiding the browser.</p>
+          <button type="button" class="secondary" data-open-url="browsify://app/creator">Open creator</button>
+        </article>
+      </div>
+    </section>
+
+    <p id="status" class="status muted"></p>
+  </div>
+
+  <script>
+    const THEME_OPTIONS = [
+      {
+        id: 'graphite',
+        title: 'Graphite',
+        description: 'Cool navy panels with bright cyan accents.',
+        swatches: ['#0c1422', '#172235', '#38bdf8']
+      },
+      {
+        id: 'paper',
+        title: 'Paper',
+        description: 'Warm light surfaces with a library-card feel.',
+        swatches: ['#f5efe3', '#fffaf1', '#c17f34']
+      },
+      {
+        id: 'forest',
+        title: 'Forest',
+        description: 'Dark evergreen tones with a crisp green accent.',
+        swatches: ['#0d1d18', '#17392f', '#4ade80']
+      },
+      {
+        id: 'sunset',
+        title: 'Sunset',
+        description: 'Rich plum surfaces with warm amber highlights.',
+        swatches: ['#221021', '#43203a', '#fb923c']
+      }
+    ];
+
+    const DEFAULT_CUSTOMIZATION = {
+      appearance: {
+        theme: 'graphite',
+        chrome_density: 'cozy',
+      },
+      start_page: {
+        show_quick_tips: true,
+        show_homepage_card: true,
+        show_search_engine_card: true,
+        show_bookmarks: true,
+        bookmarks_layout: 'grid',
+      },
+    };
+
+    const pageState = {
+      draft: null,
+    };
+
+    const send = (kind, payload = {}) => window.ipc.postMessage(JSON.stringify({ kind, ...payload }));
+    const clone = (value) => JSON.parse(JSON.stringify(value));
+
+    function applyAppearance(appearance) {
+      document.documentElement.dataset.theme = appearance?.theme || 'graphite';
+      document.documentElement.dataset.density = appearance?.chrome_density || 'cozy';
+    }
+
+    function status(message, tone = 'muted') {
+      const host = document.getElementById('status');
+      host.textContent = message;
+      host.className = `status ${tone}`;
+    }
+
+    function renderThemes() {
+      const host = document.getElementById('theme-options');
+      host.innerHTML = '';
+
+      THEME_OPTIONS.forEach((theme) => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'theme-card';
+        button.dataset.theme = theme.id;
+        button.innerHTML = `
+          <div class="theme-swatches">
+            ${theme.swatches.map((color) => `<span class="theme-swatch" style="background:${color};"></span>`).join('')}
+          </div>
+          <div>
+            <strong>${theme.title}</strong>
+            <p>${theme.description}</p>
+          </div>
+        `;
+        button.addEventListener('click', () => {
+          if (!pageState.draft) return;
+          pageState.draft.appearance.theme = theme.id;
+          syncPreviewControls();
+          emitPreview();
+        });
+        host.appendChild(button);
+      });
+    }
+
+    function populateGeneralFields(settings) {
+      document.getElementById('homepage').value = settings.homepage || '';
+      document.getElementById('search-engine').value = settings.search_engine || 'duck-duck-go';
+      document.getElementById('adblock-enabled').checked = !!settings.adblock_enabled;
+    }
+
+    function syncPreviewControls() {
+      if (!pageState.draft) return;
+
+      applyAppearance(pageState.draft.appearance);
+
+      document.querySelectorAll('#theme-options .theme-card').forEach((button) => {
+        button.classList.toggle('active', button.dataset.theme === pageState.draft.appearance.theme);
+      });
+
+      document.querySelectorAll('#density-options .segment').forEach((button) => {
+        button.classList.toggle('active', button.dataset.density === pageState.draft.appearance.chrome_density);
+      });
+
+      document.querySelectorAll('#bookmark-layout-options .segment').forEach((button) => {
+        button.classList.toggle('active', button.dataset.layout === pageState.draft.start_page.bookmarks_layout);
+      });
+
+      document.getElementById('show-quick-tips').checked = !!pageState.draft.start_page.show_quick_tips;
+      document.getElementById('show-homepage-card').checked = !!pageState.draft.start_page.show_homepage_card;
+      document.getElementById('show-search-engine-card').checked = !!pageState.draft.start_page.show_search_engine_card;
+      document.getElementById('show-bookmarks').checked = !!pageState.draft.start_page.show_bookmarks;
+    }
+
+    function emitPreview() {
+      if (!pageState.draft) return;
+
+      send('preview-customization', {
+        preview: {
+          appearance: pageState.draft.appearance,
+          start_page: pageState.draft.start_page,
+        }
+      });
+      status('Previewing customization changes. Save to keep them.');
+    }
+
+    function bindPreviewControls() {
+      document.querySelectorAll('#density-options .segment').forEach((button) => {
+        button.addEventListener('click', () => {
+          if (!pageState.draft) return;
+          pageState.draft.appearance.chrome_density = button.dataset.density;
+          syncPreviewControls();
+          emitPreview();
+        });
+      });
+
+      document.querySelectorAll('#bookmark-layout-options .segment').forEach((button) => {
+        button.addEventListener('click', () => {
+          if (!pageState.draft) return;
+          pageState.draft.start_page.bookmarks_layout = button.dataset.layout;
+          syncPreviewControls();
+          emitPreview();
+        });
+      });
+
+      [
+        ['show-quick-tips', 'show_quick_tips'],
+        ['show-homepage-card', 'show_homepage_card'],
+        ['show-search-engine-card', 'show_search_engine_card'],
+        ['show-bookmarks', 'show_bookmarks'],
+      ].forEach(([id, key]) => {
+        document.getElementById(id).addEventListener('change', (event) => {
+          if (!pageState.draft) return;
+          pageState.draft.start_page[key] = event.target.checked;
+          emitPreview();
+        });
+      });
+    }
+
+    function collectSettings() {
+      return {
+        homepage: document.getElementById('homepage').value,
+        search_engine: document.getElementById('search-engine').value,
+        adblock_enabled: document.getElementById('adblock-enabled').checked,
+        appearance: clone(pageState.draft?.appearance || DEFAULT_CUSTOMIZATION.appearance),
+        start_page: clone(pageState.draft?.start_page || DEFAULT_CUSTOMIZATION.start_page),
+      };
+    }
+
+    window.BrowsifySettings = {
+      populate(settings) {
+        pageState.draft = clone(settings);
+        populateGeneralFields(settings);
+        syncPreviewControls();
+        status('');
+      },
+      applyPreview(preview) {
+        if (!pageState.draft) return;
+        pageState.draft.appearance = clone(preview.appearance);
+        pageState.draft.start_page = clone(preview.start_page);
+        syncPreviewControls();
+      }
+    };
+
+    renderThemes();
+    bindPreviewControls();
+
+    document.getElementById('save-btn').addEventListener('click', () => {
+      if (!pageState.draft) return;
+      const nextSettings = collectSettings();
+      pageState.draft = clone(nextSettings);
+      syncPreviewControls();
+      send('settings-save', { settings: nextSettings });
+      status('Saved.', 'muted');
+    });
+
+    document.getElementById('reset-customization-btn').addEventListener('click', () => {
+      if (!pageState.draft) return;
+      pageState.draft.appearance = clone(DEFAULT_CUSTOMIZATION.appearance);
+      pageState.draft.start_page = clone(DEFAULT_CUSTOMIZATION.start_page);
+      syncPreviewControls();
+      emitPreview();
+    });
+
+    document.getElementById('open-bookmarks-btn').addEventListener('click', () => {
+      send('open-bookmarks');
+    });
+    document.querySelectorAll('[data-open-url]').forEach((button) => {
+      button.addEventListener('click', () => {
+        send('open-url', { url: button.dataset.openUrl });
+      });
+    });
+
+    send('request-settings');
+  </script>
+</body>
+</html>

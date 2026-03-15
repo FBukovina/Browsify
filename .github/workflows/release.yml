@@ -1,0 +1,58 @@
+name: release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  macos-release:
+    runs-on: macos-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: aarch64-apple-darwin,x86_64-apple-darwin
+
+      - name: Cache Rust artifacts
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build release binaries
+        run: |
+          cargo build --locked --release --target aarch64-apple-darwin
+          cargo build --locked --release --target x86_64-apple-darwin
+
+      - name: Create universal binary
+        run: |
+          mkdir -p dist/universal
+          lipo -create \
+            target/aarch64-apple-darwin/release/Browsify \
+            target/x86_64-apple-darwin/release/Browsify \
+            -output dist/universal/Browsify
+
+      - name: Package app bundle
+        run: ./scripts/package-macos-app.sh dist/universal/Browsify
+
+      - name: Archive app bundle
+        run: ditto -c -k --sequesterRsrc --keepParent dist/Browsify.app dist/Browsify-macos-universal.zip
+
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Browsify-macos-universal
+          path: dist/Browsify-macos-universal.zip
+
+      - name: Create GitHub release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/Browsify-macos-universal.zip
+          generate_release_notes: true
