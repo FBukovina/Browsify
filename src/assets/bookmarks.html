@@ -8,87 +8,100 @@
   <link rel="stylesheet" href="browsify://app/internal.css" />
 </head>
 <body>
-  <div class="container">
-    <section class="hero">
+  <div class="page-shell">
+    <section class="page-hero">
       <div class="hero-copy">
         <p class="eyebrow">Library</p>
-        <h1>Bookmarks</h1>
-        <p>Saved pages stay quick to browse, open, and trim down whenever you want.</p>
+        <h1>Bookmarks that stay within reach.</h1>
+        <p>Use the chrome star to pin the current page, then manage the full collection here with clean actions and quick scanning.</p>
+        <div class="hero-actions">
+          <button id="open-start-btn" type="button">Open start page</button>
+          <button id="open-settings-btn" type="button" class="secondary">Open settings</button>
+        </div>
       </div>
-      <div class="pill">Internal page</div>
+      <div id="hero-metrics" class="hero-metrics"></div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <div class="hero-copy">
-          <p class="eyebrow">Saved Pages</p>
-          <h2>Your bookmark collection</h2>
-          <p>Use the star in the toolbar to save whatever you are reading right now.</p>
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <p class="eyebrow">Collection</p>
+          <h2>Saved pages</h2>
+          <p>Everything starred from the browser shell appears here immediately, along with host and saved date.</p>
         </div>
       </div>
       <div id="bookmark-list" class="bookmark-grid list"></div>
     </section>
   </div>
 
+  <script src="browsify://app/internal.js"></script>
   <script>
-    const send = (kind, payload = {}) => window.ipc.postMessage(JSON.stringify({ kind, ...payload }));
+    const {
+      send,
+      applyAppearance,
+      hostLabel,
+      formatDate,
+      el,
+      button,
+    } = window.BrowsifyShared;
 
-    function applyAppearance(appearance) {
-      document.documentElement.dataset.theme = appearance?.theme || 'graphite';
-      document.documentElement.dataset.density = appearance?.chrome_density || 'cozy';
+    function metricCard(label, value, detail) {
+      const card = el("article", "stat-card");
+      card.appendChild(el("span", "stat-label", label));
+      card.appendChild(el("strong", "stat-value", value));
+      card.appendChild(el("p", "", detail));
+      return card;
+    }
+
+    function bookmarkCard(bookmark) {
+      const card = el("article", "bookmark-card");
+      const copy = el("div", "bookmark-copy");
+      copy.appendChild(el("strong", "", bookmark.title || "Untitled bookmark"));
+      copy.appendChild(el("p", "bookmark-url", bookmark.url));
+
+      const meta = el("div", "meta-row");
+      meta.appendChild(el("span", "chip", hostLabel(bookmark.url)));
+      meta.appendChild(el("span", "chip", `Saved ${formatDate(bookmark.created_at)}`));
+
+      const actions = el("div", "bookmark-actions");
+      actions.appendChild(button("Open", "", () => send("open-url", { url: bookmark.url })));
+      actions.appendChild(button("Remove", "secondary", () => send("remove-bookmark", { id: bookmark.id })));
+
+      card.appendChild(copy);
+      card.appendChild(meta);
+      card.appendChild(actions);
+      return card;
     }
 
     window.BrowsifyBookmarks = {
       populate(data) {
         applyAppearance(data.appearance);
 
-        const host = document.getElementById('bookmark-list');
-        host.innerHTML = '';
+        const bookmarks = [...(data.bookmarks || [])].sort((left, right) => (right.created_at || 0) - (left.created_at || 0));
+        const metrics = document.getElementById("hero-metrics");
+        metrics.innerHTML = "";
+        metrics.appendChild(metricCard("Bookmarks", String(bookmarks.length), bookmarks.length ? "Your saved collection is ready to browse." : "Nothing saved yet."));
+        metrics.appendChild(metricCard("Latest save", bookmarks.length ? formatDate(bookmarks[0].created_at) : "None yet", "Newest bookmark by saved date."));
+        metrics.appendChild(metricCard("Library state", bookmarks.length ? "Active" : "Empty", bookmarks.length ? "Open or remove pages right from this view." : "Star a page from the chrome to begin."));
 
-        if (!data.bookmarks.length) {
-          host.innerHTML = '<div class="empty-state">No bookmarks yet. Use the ☆ button in the toolbar to save the current page.</div>';
+        const host = document.getElementById("bookmark-list");
+        host.innerHTML = "";
+
+        if (!bookmarks.length) {
+          host.appendChild(el("div", "empty-state", "No bookmarks yet. Save a page with the star in the browser chrome and it will show up here."));
           return;
         }
 
-        data.bookmarks.forEach((bookmark) => {
-          const item = document.createElement('article');
-          item.className = 'bookmark-card';
-          const copy = document.createElement('div');
-          copy.className = 'hero-copy';
-
-          const title = document.createElement('strong');
-          title.textContent = bookmark.title || 'Untitled bookmark';
-
-          const url = document.createElement('p');
-          url.className = 'bookmark-url';
-          url.textContent = bookmark.url;
-
-          const controls = document.createElement('div');
-          controls.className = 'bookmark-actions';
-
-          const open = document.createElement('button');
-          open.type = 'button';
-          open.textContent = 'Open';
-          open.addEventListener('click', () => send('open-url', { url: bookmark.url }));
-
-          const remove = document.createElement('button');
-          remove.type = 'button';
-          remove.className = 'secondary';
-          remove.textContent = 'Remove';
-          remove.addEventListener('click', () => send('remove-bookmark', { id: bookmark.id }));
-
-          copy.appendChild(title);
-          copy.appendChild(url);
-          controls.appendChild(open);
-          controls.appendChild(remove);
-          item.appendChild(copy);
-          item.appendChild(controls);
-          host.appendChild(item);
+        bookmarks.forEach((bookmark) => {
+          host.appendChild(bookmarkCard(bookmark));
         });
-      }
+      },
     };
 
-    send('request-bookmarks');
+    document.getElementById("open-start-btn").addEventListener("click", () => send("open-url", { url: "browsify://app/start" }));
+    document.getElementById("open-settings-btn").addEventListener("click", () => send("open-url", { url: "browsify://app/settings" }));
+
+    send("request-bookmarks");
   </script>
 </body>
 </html>

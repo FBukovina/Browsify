@@ -8,119 +8,132 @@
   <link rel="stylesheet" href="browsify://app/internal.css" />
 </head>
 <body>
-  <div class="container">
-    <section class="hero">
+  <div class="page-shell">
+    <section class="page-hero">
       <div class="hero-copy">
         <p class="eyebrow">Start Page</p>
-        <h1>Welcome to Browsify</h1>
-        <p>A fast, lightweight browser shell built with Rust and WebKit, now with themes and a more customizable start page.</p>
-      </div>
-      <div class="hero-actions">
-        <button id="open-settings-btn" type="button">Open settings</button>
-        <button id="open-bookmarks-btn" type="button" class="secondary">Open bookmarks</button>
-      </div>
-    </section>
-
-    <section id="summary-section" class="section">
-      <div class="section-header">
-        <div class="hero-copy">
-          <p class="eyebrow">Overview</p>
-          <h2>Start page cards</h2>
-          <p>Show just the bits you want to see every time a new tab opens.</p>
+        <h1>Browse with a clear next move.</h1>
+        <p>Browsify keeps shortcuts, settings, and saved pages close without turning the start page into clutter.</p>
+        <div class="hero-actions">
+          <button id="open-settings-btn" type="button">Open settings</button>
+          <button id="open-bookmarks-btn" type="button" class="secondary">Open bookmarks</button>
+          <button id="open-homepage-btn" type="button" class="ghost">Open homepage</button>
         </div>
       </div>
-      <div id="summary-grid" class="summary-grid"></div>
+      <div id="hero-metrics" class="hero-metrics"></div>
     </section>
 
-    <section id="bookmarks-section" class="section">
-      <div class="section-header">
-        <div class="hero-copy">
-          <p class="eyebrow">Shortcuts</p>
-          <h2>Bookmarks</h2>
-          <p>Open saved pages directly from your start page.</p>
+    <section id="overview-panel" class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <p class="eyebrow">Overview</p>
+          <h2>What is ready from here</h2>
+          <p>Use the start page as a calm launch surface or trim it down to the cards you actually care about.</p>
+        </div>
+      </div>
+      <div id="spotlight-grid" class="card-grid"></div>
+    </section>
+
+    <section id="bookmarks-panel" class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <p class="eyebrow">Saved Pages</p>
+          <h2>Your bookmark runway</h2>
+          <p>Pages you star from the browser chrome stay one click away here.</p>
         </div>
       </div>
       <div id="bookmark-grid" class="bookmark-grid"></div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <div class="hero-copy">
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
           <p class="eyebrow">Inside Browsify</p>
-          <h2>About, privacy, and creator</h2>
-          <p>Learn what the browser is for, how it handles privacy, and who is building it.</p>
+          <h2>Built-in pages</h2>
+          <p>Explore the browser story, privacy notes, and the creator page without leaving the app shell.</p>
         </div>
       </div>
-      <div class="info-grid">
-        <article class="info-card">
+      <div class="card-grid">
+        <article class="insight-card">
           <p class="eyebrow">About</p>
           <strong>About Browsify</strong>
-          <p>See the lightweight browser story, the core features, and the design direction.</p>
-          <button type="button" class="secondary" data-open-url="browsify://app/about">Open about</button>
+          <p>See the lightweight product direction and why the browser is intentionally scoped.</p>
+          <div class="card-actions">
+            <button type="button" class="secondary" data-open-url="browsify://app/about">Open about</button>
+          </div>
         </article>
-        <article class="info-card">
+        <article class="insight-card">
           <p class="eyebrow">Privacy</p>
           <strong>Privacy</strong>
-          <p>Read what Browsify stores locally, what it does not include, and the limits of browser privacy.</p>
-          <button type="button" class="secondary" data-open-url="browsify://app/privacy">Open privacy</button>
+          <p>Read what Browsify stores locally, what it blocks, and where website behavior still matters.</p>
+          <div class="card-actions">
+            <button type="button" class="secondary" data-open-url="browsify://app/privacy">Open privacy</button>
+          </div>
         </article>
-        <article class="info-card">
+        <article class="insight-card">
           <p class="eyebrow">Creator</p>
           <strong>Creator</strong>
-          <p>Meet the person behind Browsify and the product ideas shaping the browser.</p>
-          <button type="button" class="secondary" data-open-url="browsify://app/creator">Open creator</button>
+          <p>Meet the person behind the project and the taste guiding the redesign.</p>
+          <div class="card-actions">
+            <button type="button" class="secondary" data-open-url="browsify://app/creator">Open creator</button>
+          </div>
         </article>
       </div>
     </section>
   </div>
 
+  <script src="browsify://app/internal.js"></script>
   <script>
-    const send = (kind, payload = {}) => window.ipc.postMessage(JSON.stringify({ kind, ...payload }));
+    const {
+      send,
+      applyAppearance,
+      hostLabel,
+      formatDate,
+      el,
+      button,
+    } = window.BrowsifyShared;
 
-    function applyAppearance(appearance) {
-      document.documentElement.dataset.theme = appearance?.theme || 'graphite';
-      document.documentElement.dataset.density = appearance?.chrome_density || 'cozy';
-    }
+    const pageState = {
+      homepage: "browsify://app/start",
+    };
 
-    function summaryCard(title, description) {
-      const card = document.createElement('article');
-      card.className = 'summary-card';
-
-      const strong = document.createElement('strong');
-      strong.textContent = title;
-
-      const text = document.createElement('p');
-      text.textContent = description;
-
-      card.appendChild(strong);
-      card.appendChild(text);
+    function metricCard(label, value, detail) {
+      const card = el("article", "stat-card");
+      card.appendChild(el("span", "stat-label", label));
+      card.appendChild(el("strong", "stat-value", value));
+      card.appendChild(el("p", "", detail));
       return card;
     }
 
-    function bookmarkCard(bookmark) {
-      const card = document.createElement('article');
-      card.className = 'bookmark-card';
+    function buildOverviewCard(title, description, meta, action) {
+      const card = el("article", "insight-card");
+      card.appendChild(el("p", "eyebrow", meta));
+      card.appendChild(el("strong", "", title));
+      card.appendChild(el("p", "", description));
+      if (action) {
+        const actions = el("div", "card-actions");
+        actions.appendChild(action);
+        card.appendChild(actions);
+      }
+      return card;
+    }
 
-      const copy = document.createElement('div');
-      copy.className = 'hero-copy';
+    function buildBookmarkCard(bookmark) {
+      const card = el("article", "bookmark-card");
+      const copy = el("div", "bookmark-copy");
+      copy.appendChild(el("strong", "", bookmark.title || "Untitled bookmark"));
+      copy.appendChild(el("p", "bookmark-url", bookmark.url));
 
-      const title = document.createElement('strong');
-      title.textContent = bookmark.title || 'Untitled bookmark';
+      const meta = el("div", "meta-row");
+      meta.appendChild(el("span", "chip", hostLabel(bookmark.url)));
+      meta.appendChild(el("span", "chip", `Saved ${formatDate(bookmark.created_at)}`));
 
-      const url = document.createElement('p');
-      url.className = 'bookmark-url';
-      url.textContent = bookmark.url;
-
-      copy.appendChild(title);
-      copy.appendChild(url);
-
-      const open = document.createElement('button');
-      open.type = 'button';
-      open.textContent = 'Open';
-      open.addEventListener('click', () => send('open-url', { url: bookmark.url }));
+      const actions = el("div", "bookmark-actions");
+      actions.appendChild(button("Open", "", () => send("open-url", { url: bookmark.url })));
 
       card.appendChild(copy);
-      card.appendChild(open);
+      card.appendChild(meta);
+      card.appendChild(actions);
       return card;
     }
 
@@ -128,57 +141,85 @@
       populate(data) {
         applyAppearance(data.settings.appearance);
 
-        const summarySection = document.getElementById('summary-section');
-        const summaryGrid = document.getElementById('summary-grid');
-        const bookmarksSection = document.getElementById('bookmarks-section');
-        const bookmarkGrid = document.getElementById('bookmark-grid');
-        const startPage = data.settings.start_page || {};
+        pageState.homepage = data.settings.homepage || "browsify://app/start";
 
-        summaryGrid.innerHTML = '';
+        const bookmarks = [...(data.bookmarks || [])].sort((left, right) => (right.created_at || 0) - (left.created_at || 0));
+        const startPage = data.settings.start_page || {};
+        const metrics = document.getElementById("hero-metrics");
+        metrics.innerHTML = "";
+        metrics.appendChild(metricCard("Homepage", hostLabel(data.settings.homepage), "Where new tabs and the home action land."));
+        metrics.appendChild(metricCard("Search engine", data.settings.search_engine_label, "Used when the address bar receives a query."));
+        metrics.appendChild(metricCard("Saved pages", String(bookmarks.length), bookmarks.length ? `Latest save ${formatDate(bookmarks[0].created_at)}` : "Star a page to pin it here."));
+
+        const overviewPanel = document.getElementById("overview-panel");
+        const spotlightGrid = document.getElementById("spotlight-grid");
+        spotlightGrid.innerHTML = "";
 
         if (startPage.show_quick_tips) {
-          summaryGrid.appendChild(summaryCard(
-            'Quick Tips',
-            'Use the address bar to search or jump straight to a URL. Tabs open with ＋ and save with ☆.'
-          ));
+          spotlightGrid.appendChild(
+            buildOverviewCard(
+              "Quick flow",
+              "Use Cmd+L to jump into the address bar, Cmd+T for a new tab, and Cmd+[ or Cmd+] to move through history.",
+              "Keyboard",
+              button("Open settings", "secondary", () => send("open-settings"))
+            )
+          );
         }
 
         if (startPage.show_homepage_card) {
-          summaryGrid.appendChild(summaryCard('Homepage', data.settings.homepage));
+          spotlightGrid.appendChild(
+            buildOverviewCard(
+              "Homepage",
+              data.settings.homepage,
+              "Destination",
+              button("Open homepage", "secondary", () => send("open-url", { url: data.settings.homepage }))
+            )
+          );
         }
 
         if (startPage.show_search_engine_card) {
-          summaryGrid.appendChild(summaryCard('Search Engine', data.settings.search_engine_label));
+          spotlightGrid.appendChild(
+            buildOverviewCard(
+              "Search engine",
+              `${data.settings.search_engine_label} is wired into the browser chrome for fast searches and typed queries.`,
+              "Search",
+              button("Browse bookmarks", "secondary", () => send("open-bookmarks"))
+            )
+          );
         }
 
-        summarySection.style.display = summaryGrid.children.length ? '' : 'none';
+        overviewPanel.style.display = spotlightGrid.children.length ? "" : "none";
 
-        bookmarksSection.style.display = startPage.show_bookmarks ? '' : 'none';
-        bookmarkGrid.innerHTML = '';
-        bookmarkGrid.className = `bookmark-grid${startPage.bookmarks_layout === 'list' ? ' list' : ''}`;
+        const bookmarksPanel = document.getElementById("bookmarks-panel");
+        const bookmarkGrid = document.getElementById("bookmark-grid");
+        bookmarkGrid.innerHTML = "";
+        bookmarkGrid.className = `bookmark-grid${startPage.bookmarks_layout === "list" ? " list" : ""}`;
 
         if (!startPage.show_bookmarks) {
+          bookmarksPanel.style.display = "none";
           return;
         }
 
-        if (!data.bookmarks.length) {
-          bookmarkGrid.innerHTML = '<div class="empty-state">No bookmarks yet. Save a page with ☆ and it will show up here.</div>';
+        bookmarksPanel.style.display = "";
+        if (!bookmarks.length) {
+          bookmarkGrid.appendChild(el("div", "empty-state", "No bookmarks yet. Save a page from the browser chrome and it will land here."));
           return;
         }
 
-        data.bookmarks.forEach((bookmark) => {
-          bookmarkGrid.appendChild(bookmarkCard(bookmark));
+        bookmarks.forEach((bookmark) => {
+          bookmarkGrid.appendChild(buildBookmarkCard(bookmark));
         });
-      }
+      },
     };
 
-    document.getElementById('open-settings-btn').addEventListener('click', () => send('open-settings'));
-    document.getElementById('open-bookmarks-btn').addEventListener('click', () => send('open-bookmarks'));
-    document.querySelectorAll('[data-open-url]').forEach((button) => {
-      button.addEventListener('click', () => send('open-url', { url: button.dataset.openUrl }));
+    document.getElementById("open-settings-btn").addEventListener("click", () => send("open-settings"));
+    document.getElementById("open-bookmarks-btn").addEventListener("click", () => send("open-bookmarks"));
+    document.getElementById("open-homepage-btn").addEventListener("click", () => send("open-url", { url: pageState.homepage }));
+    document.querySelectorAll("[data-open-url]").forEach((node) => {
+      node.addEventListener("click", () => send("open-url", { url: node.dataset.openUrl }));
     });
 
-    send('request-start-data');
+    send("request-start-data");
   </script>
 </body>
 </html>

@@ -8,30 +8,32 @@
   <link rel="stylesheet" href="browsify://app/internal.css" />
 </head>
 <body>
-  <div class="container">
-    <section class="hero">
+  <div class="page-shell">
+    <section class="page-hero">
       <div class="hero-copy">
         <p class="eyebrow">Customize Browsify</p>
-        <h1>Settings</h1>
-        <p>Keep Browsify lightweight while tuning the chrome, the internal pages, and the start page layout.</p>
-      </div>
-      <div class="hero-actions">
-        <button id="save-btn" type="button">Save changes</button>
-        <button id="reset-customization-btn" type="button" class="secondary">Reset customization</button>
-        <button id="open-bookmarks-btn" type="button" class="ghost">Open bookmarks</button>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-header">
-        <div class="hero-copy">
-          <p class="eyebrow">General</p>
-          <h2>Browser preferences</h2>
-          <p>These stay save-to-apply so browsing behavior remains predictable.</p>
+        <h1>Shape the browser shell.</h1>
+        <p>Preview visual changes live across the chrome and built-in pages, then save when the browser feels right.</p>
+        <div class="hero-actions">
+          <button id="save-btn" type="button">Save changes</button>
+          <button id="reset-customization-btn" type="button" class="secondary">Reset customization</button>
+          <button id="open-bookmarks-btn" type="button" class="ghost">Open bookmarks</button>
         </div>
       </div>
+      <div id="hero-metrics" class="hero-metrics"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <p class="eyebrow">General</p>
+          <h2>Browser preferences</h2>
+          <p>These settings affect where navigation starts, how searches resolve, and whether the built-in ad blocking stays active.</p>
+        </div>
+      </div>
+
       <div class="field-grid">
-        <div class="field full">
+        <div class="field field-full">
           <label for="homepage">Homepage</label>
           <input id="homepage" type="text" placeholder="browsify://app/start or https://example.com" />
         </div>
@@ -44,80 +46,87 @@
             <option value="bing">Bing</option>
           </select>
         </div>
-        <div class="toggle">
-          <div class="toggle-copy">
+        <label class="toggle-card">
+          <div class="setting-copy">
             <strong>Ad blocking</strong>
-            <p>Block common ad hosts during browsing with the built-in ruleset.</p>
+            <p>Block the common ad hosts wired into Browsify while keeping browsing behavior lightweight.</p>
           </div>
           <input id="adblock-enabled" type="checkbox" />
-        </div>
+        </label>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <div class="hero-copy">
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
           <p class="eyebrow">Appearance</p>
-          <h2>Theme and chrome density</h2>
-          <p>Theme and density preview immediately across the toolbar and internal pages, but only persist after save.</p>
+          <h2>Theme and density</h2>
+          <p>The visual language updates immediately so you can feel spacing, color, and chrome balance before saving.</p>
         </div>
       </div>
+
       <div id="theme-options" class="theme-grid"></div>
-      <div class="setting-row" style="margin-top: 18px;">
-        <div class="hero-copy">
-          <h3>Chrome density</h3>
-          <p>Compact trims spacing while Cozy keeps the current relaxed feel.</p>
+
+      <div class="setting-row">
+        <div class="setting-copy">
+          <strong>Chrome density</strong>
+          <p>Compact trims padding and chrome height. Cozy keeps the full, roomier shell.</p>
         </div>
-        <div class="segmented" id="density-options">
+        <div id="density-options" class="segmented">
           <button type="button" class="segment" data-density="compact">Compact</button>
           <button type="button" class="segment" data-density="cozy">Cozy</button>
         </div>
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <div class="hero-copy">
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
           <p class="eyebrow">Start Page</p>
-          <h2>Layout controls</h2>
-          <p>Preview which cards appear and whether bookmarks are shown as a grid or a compact list.</p>
+          <h2>Control the launch surface</h2>
+          <p>Decide which overview cards appear and whether bookmarks are shown as a grid or a focused list.</p>
         </div>
       </div>
-      <div class="settings-list">
-        <label class="toggle">
-          <div class="toggle-copy">
+
+      <div class="setting-stack">
+        <label class="toggle-card">
+          <div class="setting-copy">
             <strong>Quick tips card</strong>
-            <p>Show or hide the keyboard and navigation tips panel.</p>
+            <p>Keep the keyboard and navigation guidance visible on the start page.</p>
           </div>
           <input id="show-quick-tips" type="checkbox" />
         </label>
-        <label class="toggle">
-          <div class="toggle-copy">
+
+        <label class="toggle-card">
+          <div class="setting-copy">
             <strong>Homepage card</strong>
-            <p>Show the current homepage on the start page.</p>
+            <p>Show the current homepage and keep a direct launch action nearby.</p>
           </div>
           <input id="show-homepage-card" type="checkbox" />
         </label>
-        <label class="toggle">
-          <div class="toggle-copy">
+
+        <label class="toggle-card">
+          <div class="setting-copy">
             <strong>Search engine card</strong>
-            <p>Show the active search engine on the start page.</p>
+            <p>Surface the active search engine inside the start page overview.</p>
           </div>
           <input id="show-search-engine-card" type="checkbox" />
         </label>
-        <label class="toggle">
-          <div class="toggle-copy">
+
+        <label class="toggle-card">
+          <div class="setting-copy">
             <strong>Bookmarks section</strong>
-            <p>Hide bookmarks entirely or keep them on the start page.</p>
+            <p>Hide bookmarks entirely or keep them prominent on the start page.</p>
           </div>
           <input id="show-bookmarks" type="checkbox" />
         </label>
+
         <div class="setting-row">
-          <div class="hero-copy">
-            <h3>Bookmarks layout</h3>
-            <p>Switch between a roomy grid and a more compact vertical list.</p>
+          <div class="setting-copy">
+            <strong>Bookmarks layout</strong>
+            <p>Grid feels broad and visual. List keeps the page tighter and easier to scan.</p>
           </div>
-          <div class="segmented" id="bookmark-layout-options">
+          <div id="bookmark-layout-options" class="segmented">
             <button type="button" class="segment" data-layout="grid">Grid</button>
             <button type="button" class="segment" data-layout="list">List</button>
           </div>
@@ -125,32 +134,39 @@
       </div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <div class="hero-copy">
-          <p class="eyebrow">Information</p>
-          <h2>About, privacy, and creator</h2>
-          <p>Open the built-in pages that explain what Browsify is, how privacy works here, and who is behind the project.</p>
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
+          <p class="eyebrow">Built In</p>
+          <h2>Explore the internal pages</h2>
+          <p>These routes stay inside the browser shell and inherit the same theme and density settings.</p>
         </div>
       </div>
-      <div class="info-grid">
-        <article class="info-card">
+
+      <div class="card-grid">
+        <article class="insight-card">
+          <p class="eyebrow">Start</p>
+          <strong>Start page</strong>
+          <p>Return to the overview page and validate how your customization reads in context.</p>
+          <div class="card-actions">
+            <button type="button" class="secondary" data-open-url="browsify://app/start">Open start page</button>
+          </div>
+        </article>
+        <article class="insight-card">
           <p class="eyebrow">About</p>
           <strong>About Browsify</strong>
-          <p>Read the browser overview, the lightweight feature set, and the reasoning behind the design.</p>
-          <button type="button" class="secondary" data-open-url="browsify://app/about">Open about</button>
+          <p>See the product story and the deliberately scoped feature set behind the redesign.</p>
+          <div class="card-actions">
+            <button type="button" class="secondary" data-open-url="browsify://app/about">Open about</button>
+          </div>
         </article>
-        <article class="info-card">
+        <article class="insight-card">
           <p class="eyebrow">Privacy</p>
           <strong>Privacy</strong>
-          <p>See what Browsify stores locally and what still depends on the websites you visit.</p>
-          <button type="button" class="secondary" data-open-url="browsify://app/privacy">Open privacy</button>
-        </article>
-        <article class="info-card">
-          <p class="eyebrow">Creator</p>
-          <strong>Creator</strong>
-          <p>Learn about the creator and the product philosophy guiding the browser.</p>
-          <button type="button" class="secondary" data-open-url="browsify://app/creator">Open creator</button>
+          <p>Review the local-first privacy posture and the limits of what the shell can control.</p>
+          <div class="card-actions">
+            <button type="button" class="secondary" data-open-url="browsify://app/privacy">Open privacy</button>
+          </div>
         </article>
       </div>
     </section>
@@ -158,86 +174,110 @@
     <p id="status" class="status muted"></p>
   </div>
 
+  <script src="browsify://app/internal.js"></script>
   <script>
     const THEME_OPTIONS = [
       {
-        id: 'graphite',
-        title: 'Graphite',
-        description: 'Cool navy panels with bright cyan accents.',
-        swatches: ['#0c1422', '#172235', '#38bdf8']
+        id: "graphite",
+        title: "Graphite",
+        description: "Cool glass panels with a sea-glow accent and a premium dark frame.",
+        swatches: ["#061018", "#102535", "#71d9c0"],
       },
       {
-        id: 'paper',
-        title: 'Paper',
-        description: 'Warm light surfaces with a library-card feel.',
-        swatches: ['#f5efe3', '#fffaf1', '#c17f34']
+        id: "paper",
+        title: "Paper",
+        description: "Warm editorial surfaces with brass-like highlights and a brighter canvas.",
+        swatches: ["#f4ecdf", "#fff9ef", "#c2843f"],
       },
       {
-        id: 'forest',
-        title: 'Forest',
-        description: 'Dark evergreen tones with a crisp green accent.',
-        swatches: ['#0d1d18', '#17392f', '#4ade80']
+        id: "forest",
+        title: "Forest",
+        description: "Dense evergreen shadows with crisp fresh-green emphasis.",
+        swatches: ["#08130f", "#153126", "#78e1a6"],
       },
       {
-        id: 'sunset',
-        title: 'Sunset',
-        description: 'Rich plum surfaces with warm amber highlights.',
-        swatches: ['#221021', '#43203a', '#fb923c']
-      }
+        id: "sunset",
+        title: "Sunset",
+        description: "Burnished amber over a rich dusk background with warm contrast.",
+        swatches: ["#190f12", "#341b22", "#f49d63"],
+      },
     ];
 
     const DEFAULT_CUSTOMIZATION = {
       appearance: {
-        theme: 'graphite',
-        chrome_density: 'cozy',
+        theme: "graphite",
+        chrome_density: "cozy",
       },
       start_page: {
         show_quick_tips: true,
         show_homepage_card: true,
         show_search_engine_card: true,
         show_bookmarks: true,
-        bookmarks_layout: 'grid',
+        bookmarks_layout: "grid",
       },
     };
+
+    const {
+      send,
+      clone,
+      applyAppearance,
+      hostLabel,
+      setStatus,
+      setActiveButtons,
+      el,
+    } = window.BrowsifyShared;
 
     const pageState = {
       draft: null,
     };
 
-    const send = (kind, payload = {}) => window.ipc.postMessage(JSON.stringify({ kind, ...payload }));
-    const clone = (value) => JSON.parse(JSON.stringify(value));
-
-    function applyAppearance(appearance) {
-      document.documentElement.dataset.theme = appearance?.theme || 'graphite';
-      document.documentElement.dataset.density = appearance?.chrome_density || 'cozy';
+    function metricCard(label, value, detail) {
+      const card = el("article", "stat-card");
+      card.appendChild(el("span", "stat-label", label));
+      card.appendChild(el("strong", "stat-value", value));
+      card.appendChild(el("p", "", detail));
+      return card;
     }
 
-    function status(message, tone = 'muted') {
-      const host = document.getElementById('status');
-      host.textContent = message;
-      host.className = `status ${tone}`;
+    function renderHeroMetrics() {
+      const metrics = document.getElementById("hero-metrics");
+      metrics.innerHTML = "";
+
+      if (!pageState.draft) {
+        return;
+      }
+
+      metrics.appendChild(metricCard("Theme", pageState.draft.appearance.theme, "Previewed live across the browser shell."));
+      metrics.appendChild(metricCard("Density", pageState.draft.appearance.chrome_density, "Adjusts chrome height and spacing."));
+      metrics.appendChild(metricCard("Bookmarks layout", pageState.draft.start_page.bookmarks_layout, "Controls how the start page bookmark section reads."));
     }
 
     function renderThemes() {
-      const host = document.getElementById('theme-options');
-      host.innerHTML = '';
+      const host = document.getElementById("theme-options");
+      host.innerHTML = "";
 
       THEME_OPTIONS.forEach((theme) => {
-        const button = document.createElement('button');
-        button.type = 'button';
-        button.className = 'theme-card';
+        const button = el("button", "theme-card");
+        button.type = "button";
         button.dataset.theme = theme.id;
-        button.innerHTML = `
-          <div class="theme-swatches">
-            ${theme.swatches.map((color) => `<span class="theme-swatch" style="background:${color};"></span>`).join('')}
-          </div>
-          <div>
-            <strong>${theme.title}</strong>
-            <p>${theme.description}</p>
-          </div>
-        `;
-        button.addEventListener('click', () => {
-          if (!pageState.draft) return;
+
+        const swatches = el("div", "theme-swatches");
+        theme.swatches.forEach((color) => {
+          const swatch = el("span", "theme-swatch");
+          swatch.style.background = color;
+          swatches.appendChild(swatch);
+        });
+
+        const copy = el("div", "theme-copy");
+        copy.appendChild(el("strong", "", theme.title));
+        copy.appendChild(el("p", "", theme.description));
+
+        button.appendChild(swatches);
+        button.appendChild(copy);
+        button.addEventListener("click", () => {
+          if (!pageState.draft) {
+            return;
+          }
           pageState.draft.appearance.theme = theme.id;
           syncPreviewControls();
           emitPreview();
@@ -247,59 +287,59 @@
     }
 
     function populateGeneralFields(settings) {
-      document.getElementById('homepage').value = settings.homepage || '';
-      document.getElementById('search-engine').value = settings.search_engine || 'duck-duck-go';
-      document.getElementById('adblock-enabled').checked = !!settings.adblock_enabled;
+      document.getElementById("homepage").value = settings.homepage || "";
+      document.getElementById("search-engine").value = settings.search_engine || "duck-duck-go";
+      document.getElementById("adblock-enabled").checked = !!settings.adblock_enabled;
     }
 
     function syncPreviewControls() {
-      if (!pageState.draft) return;
+      if (!pageState.draft) {
+        return;
+      }
 
       applyAppearance(pageState.draft.appearance);
+      renderHeroMetrics();
+      setActiveButtons(document.getElementById("theme-options"), "data-theme", pageState.draft.appearance.theme);
+      setActiveButtons(document.getElementById("density-options"), "data-density", pageState.draft.appearance.chrome_density);
+      setActiveButtons(document.getElementById("bookmark-layout-options"), "data-layout", pageState.draft.start_page.bookmarks_layout);
 
-      document.querySelectorAll('#theme-options .theme-card').forEach((button) => {
-        button.classList.toggle('active', button.dataset.theme === pageState.draft.appearance.theme);
-      });
-
-      document.querySelectorAll('#density-options .segment').forEach((button) => {
-        button.classList.toggle('active', button.dataset.density === pageState.draft.appearance.chrome_density);
-      });
-
-      document.querySelectorAll('#bookmark-layout-options .segment').forEach((button) => {
-        button.classList.toggle('active', button.dataset.layout === pageState.draft.start_page.bookmarks_layout);
-      });
-
-      document.getElementById('show-quick-tips').checked = !!pageState.draft.start_page.show_quick_tips;
-      document.getElementById('show-homepage-card').checked = !!pageState.draft.start_page.show_homepage_card;
-      document.getElementById('show-search-engine-card').checked = !!pageState.draft.start_page.show_search_engine_card;
-      document.getElementById('show-bookmarks').checked = !!pageState.draft.start_page.show_bookmarks;
+      document.getElementById("show-quick-tips").checked = !!pageState.draft.start_page.show_quick_tips;
+      document.getElementById("show-homepage-card").checked = !!pageState.draft.start_page.show_homepage_card;
+      document.getElementById("show-search-engine-card").checked = !!pageState.draft.start_page.show_search_engine_card;
+      document.getElementById("show-bookmarks").checked = !!pageState.draft.start_page.show_bookmarks;
     }
 
     function emitPreview() {
-      if (!pageState.draft) return;
+      if (!pageState.draft) {
+        return;
+      }
 
-      send('preview-customization', {
+      send("preview-customization", {
         preview: {
           appearance: pageState.draft.appearance,
           start_page: pageState.draft.start_page,
-        }
+        },
       });
-      status('Previewing customization changes. Save to keep them.');
+      setStatus(document.getElementById("status"), "Previewing customization changes. Save to keep them.", "warning");
     }
 
     function bindPreviewControls() {
-      document.querySelectorAll('#density-options .segment').forEach((button) => {
-        button.addEventListener('click', () => {
-          if (!pageState.draft) return;
+      document.querySelectorAll("#density-options [data-density]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!pageState.draft) {
+            return;
+          }
           pageState.draft.appearance.chrome_density = button.dataset.density;
           syncPreviewControls();
           emitPreview();
         });
       });
 
-      document.querySelectorAll('#bookmark-layout-options .segment').forEach((button) => {
-        button.addEventListener('click', () => {
-          if (!pageState.draft) return;
+      document.querySelectorAll("#bookmark-layout-options [data-layout]").forEach((button) => {
+        button.addEventListener("click", () => {
+          if (!pageState.draft) {
+            return;
+          }
           pageState.draft.start_page.bookmarks_layout = button.dataset.layout;
           syncPreviewControls();
           emitPreview();
@@ -307,13 +347,15 @@
       });
 
       [
-        ['show-quick-tips', 'show_quick_tips'],
-        ['show-homepage-card', 'show_homepage_card'],
-        ['show-search-engine-card', 'show_search_engine_card'],
-        ['show-bookmarks', 'show_bookmarks'],
+        ["show-quick-tips", "show_quick_tips"],
+        ["show-homepage-card", "show_homepage_card"],
+        ["show-search-engine-card", "show_search_engine_card"],
+        ["show-bookmarks", "show_bookmarks"],
       ].forEach(([id, key]) => {
-        document.getElementById(id).addEventListener('change', (event) => {
-          if (!pageState.draft) return;
+        document.getElementById(id).addEventListener("change", (event) => {
+          if (!pageState.draft) {
+            return;
+          }
           pageState.draft.start_page[key] = event.target.checked;
           emitPreview();
         });
@@ -322,9 +364,9 @@
 
     function collectSettings() {
       return {
-        homepage: document.getElementById('homepage').value,
-        search_engine: document.getElementById('search-engine').value,
-        adblock_enabled: document.getElementById('adblock-enabled').checked,
+        homepage: document.getElementById("homepage").value,
+        search_engine: document.getElementById("search-engine").value,
+        adblock_enabled: document.getElementById("adblock-enabled").checked,
         appearance: clone(pageState.draft?.appearance || DEFAULT_CUSTOMIZATION.appearance),
         start_page: clone(pageState.draft?.start_page || DEFAULT_CUSTOMIZATION.start_page),
       };
@@ -335,46 +377,48 @@
         pageState.draft = clone(settings);
         populateGeneralFields(settings);
         syncPreviewControls();
-        status('');
+        setStatus(document.getElementById("status"), `Homepage currently points to ${hostLabel(settings.homepage)}.`, "muted");
       },
       applyPreview(preview) {
-        if (!pageState.draft) return;
+        if (!pageState.draft) {
+          return;
+        }
         pageState.draft.appearance = clone(preview.appearance);
         pageState.draft.start_page = clone(preview.start_page);
         syncPreviewControls();
-      }
+      },
     };
 
     renderThemes();
     bindPreviewControls();
 
-    document.getElementById('save-btn').addEventListener('click', () => {
-      if (!pageState.draft) return;
+    document.getElementById("save-btn").addEventListener("click", () => {
+      if (!pageState.draft) {
+        return;
+      }
       const nextSettings = collectSettings();
       pageState.draft = clone(nextSettings);
       syncPreviewControls();
-      send('settings-save', { settings: nextSettings });
-      status('Saved.', 'muted');
+      send("settings-save", { settings: nextSettings });
+      setStatus(document.getElementById("status"), "Saved. Browsify will keep this look and layout.", "success");
     });
 
-    document.getElementById('reset-customization-btn').addEventListener('click', () => {
-      if (!pageState.draft) return;
+    document.getElementById("reset-customization-btn").addEventListener("click", () => {
+      if (!pageState.draft) {
+        return;
+      }
       pageState.draft.appearance = clone(DEFAULT_CUSTOMIZATION.appearance);
       pageState.draft.start_page = clone(DEFAULT_CUSTOMIZATION.start_page);
       syncPreviewControls();
       emitPreview();
     });
 
-    document.getElementById('open-bookmarks-btn').addEventListener('click', () => {
-      send('open-bookmarks');
-    });
-    document.querySelectorAll('[data-open-url]').forEach((button) => {
-      button.addEventListener('click', () => {
-        send('open-url', { url: button.dataset.openUrl });
-      });
+    document.getElementById("open-bookmarks-btn").addEventListener("click", () => send("open-bookmarks"));
+    document.querySelectorAll("[data-open-url]").forEach((node) => {
+      node.addEventListener("click", () => send("open-url", { url: node.dataset.openUrl }));
     });
 
-    send('request-settings');
+    send("request-settings");
   </script>
 </body>
 </html>

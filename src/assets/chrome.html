@@ -8,28 +8,88 @@
   <link rel="stylesheet" href="browsify://app/chrome.css" />
 </head>
 <body>
-  <div class="shell">
-    <div class="toolbar">
-      <div class="nav-group">
-        <button id="back-btn" title="Back">←</button>
-        <button id="forward-btn" title="Forward">→</button>
-        <button id="reload-btn" title="Reload">↻</button>
-        <button id="home-btn" title="Home">⌂</button>
+  <div class="chrome-shell">
+    <div class="titlebar-row" aria-hidden="true">
+      <div class="traffic-light-space"></div>
+      <div id="drag-strip" class="drag-strip">
+        <span class="drag-brand">Browsify</span>
+        <span id="drag-page-title" class="drag-page-title">Ready</span>
       </div>
-      <form id="address-form" class="address-form">
-        <input id="address-input" type="text" placeholder="Search the web or enter an address" autocomplete="off" />
-      </form>
-      <div class="action-group">
-        <button id="bookmark-btn" title="Bookmark">☆</button>
-        <button id="bookmarks-btn" title="Bookmarks">☰</button>
-        <button id="settings-btn" title="Settings">⚙</button>
-        <button id="new-tab-btn" title="New tab">＋</button>
+      <div class="titlebar-meta">
+        <span id="page-pill" class="page-pill">Live</span>
+        <span id="titlebar-host" class="titlebar-host">No page loaded</span>
       </div>
     </div>
-    <div class="tabs-row">
-      <div id="tabs" class="tabs"></div>
+
+    <div class="toolbar">
+      <div class="nav-cluster" aria-label="Navigation">
+        <button id="back-btn" class="icon-button" title="Back">
+          <span class="icon" aria-hidden="true">&larr;</span>
+        </button>
+        <button id="forward-btn" class="icon-button" title="Forward">
+          <span class="icon" aria-hidden="true">&rarr;</span>
+        </button>
+        <button id="reload-btn" class="icon-button" title="Reload">
+          <span class="icon" aria-hidden="true">&#8635;</span>
+        </button>
+        <button id="home-btn" class="icon-button" title="Home">
+          <span class="icon" aria-hidden="true">&#8962;</span>
+        </button>
+      </div>
+
+      <form id="address-form" class="address-form">
+        <div id="address-shell" class="address-shell">
+          <div class="address-copy">
+            <label class="address-label" for="address-input">
+              <span id="address-title">Ready</span>
+              <span id="tab-count" class="address-count">0 tabs</span>
+            </label>
+            <input
+              id="address-input"
+              type="text"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Search the web or enter an address"
+            />
+          </div>
+          <div class="address-trailing">
+            <span id="address-host" class="address-host">No page loaded</span>
+          </div>
+        </div>
+      </form>
+
+      <div class="action-cluster" aria-label="Browser actions">
+        <button id="bookmark-btn" class="action-button" title="Save bookmark">
+          <span class="action-icon" aria-hidden="true">&#9734;</span>
+          <span class="action-label">Save</span>
+        </button>
+        <button id="bookmarks-btn" class="action-button secondary" title="Open bookmarks">
+          <span class="action-icon" aria-hidden="true">&#9776;</span>
+          <span class="action-label">Library</span>
+        </button>
+        <button id="settings-btn" class="action-button secondary" title="Open settings">
+          <span class="action-icon" aria-hidden="true">&#9881;</span>
+          <span class="action-label">Settings</span>
+        </button>
+        <button id="new-tab-btn" class="action-button" title="New tab">
+          <span class="action-icon" aria-hidden="true">+</span>
+          <span class="action-label">New tab</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="tab-row">
+      <div class="tab-row-label">
+        <span class="strip-title">Open pages</span>
+        <span class="strip-subtitle">Switch fast, keep context</span>
+        <span id="strip-count" class="strip-count">0</span>
+      </div>
+      <div class="tab-scroll">
+        <div id="tabs" class="tabs"></div>
+      </div>
     </div>
   </div>
+
   <script src="browsify://app/chrome.js"></script>
 </body>
 </html>

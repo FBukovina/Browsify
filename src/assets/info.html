@@ -8,288 +8,280 @@
   <link rel="stylesheet" href="browsify://app/internal.css" />
 </head>
 <body>
-  <div class="container">
-    <section class="hero">
+  <div class="page-shell">
+    <section class="page-hero">
       <div class="hero-copy">
         <p id="page-eyebrow" class="eyebrow">Browsify</p>
         <h1 id="page-title">Browsify</h1>
         <p id="page-intro">A lightweight browser shell with a focused set of built-in pages.</p>
+        <div class="hero-actions">
+          <button id="open-start-btn" type="button">Open start page</button>
+          <button id="open-settings-btn" type="button" class="secondary">Open settings</button>
+        </div>
       </div>
-      <div class="hero-actions">
-        <button id="open-start-btn" type="button">Open start page</button>
-        <button id="open-settings-btn" type="button" class="secondary">Open settings</button>
-      </div>
+      <div id="hero-metrics" class="hero-metrics"></div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <div class="hero-copy">
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
           <p id="highlights-eyebrow" class="eyebrow">Highlights</p>
           <h2 id="highlights-title">What matters here</h2>
           <p id="highlights-copy">The quick version of what this page is trying to explain.</p>
         </div>
       </div>
-      <div id="highlight-grid" class="info-grid"></div>
+      <div id="highlight-grid" class="card-grid"></div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <div class="hero-copy">
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
           <p id="details-eyebrow" class="eyebrow">Details</p>
           <h2 id="details-title">A little more context</h2>
           <p id="details-copy">Short notes, not walls of text.</p>
         </div>
       </div>
-      <div id="detail-grid" class="article-flow"></div>
+      <div id="detail-grid" class="detail-grid"></div>
     </section>
 
-    <section class="section">
-      <div class="section-header">
-        <div class="hero-copy">
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-title-group">
           <p class="eyebrow">Explore More</p>
           <h2>Other built-in pages</h2>
-          <p>Jump between the browser overview, privacy notes, and the creator page.</p>
+          <p>Jump between the browser overview, privacy notes, and the creator page without leaving Browsify.</p>
         </div>
       </div>
-      <div id="more-grid" class="info-grid"></div>
+      <div id="more-grid" class="card-grid"></div>
     </section>
   </div>
 
+  <script src="browsify://app/internal.js"></script>
   <script>
-    const send = (kind, payload = {}) => window.ipc.postMessage(JSON.stringify({ kind, ...payload }));
+    const {
+      send,
+      applyAppearance,
+      currentPath,
+      internalUrl,
+      el,
+      button,
+    } = window.BrowsifyShared;
+
     const INFO_LINKS = [
       {
-        path: '/about',
-        eyebrow: 'About',
-        title: 'About Browsify',
-        description: 'See what the browser is built to do and why it stays lightweight.',
-        button: 'Open about'
+        path: "/about",
+        eyebrow: "About",
+        title: "About Browsify",
+        description: "See what the browser is built to do and why it stays lightweight.",
+        button: "Open about",
       },
       {
-        path: '/privacy',
-        eyebrow: 'Privacy',
-        title: 'Privacy',
-        description: 'Read the local-first privacy notes and the limits of what the app can control.',
-        button: 'Open privacy'
+        path: "/privacy",
+        eyebrow: "Privacy",
+        title: "Privacy",
+        description: "Read the local-first privacy notes and the limits of what the app can control.",
+        button: "Open privacy",
       },
       {
-        path: '/creator',
-        eyebrow: 'Creator',
-        title: 'Creator',
-        description: 'Meet the person shaping Browsify and the ideas guiding the project.',
-        button: 'Open creator'
-      }
+        path: "/creator",
+        eyebrow: "Creator",
+        title: "Creator",
+        description: "Meet the person shaping Browsify and the ideas guiding the project.",
+        button: "Open creator",
+      },
     ];
 
-    function applyAppearance(appearance) {
-      document.documentElement.dataset.theme = appearance?.theme || 'graphite';
-      document.documentElement.dataset.density = appearance?.chrome_density || 'cozy';
-    }
-
-    function currentPath() {
-      return window.location.pathname || '/about';
-    }
-
-    function internalUrl(path) {
-      return `browsify://app${path}`;
-    }
-
-    function titleForPath(path) {
-      const titles = {
-        '/about': 'About Browsify',
-        '/privacy': 'Privacy',
-        '/creator': 'Creator',
-      };
-      return titles[path] || 'Browsify';
-    }
-
-    function infoPages(data) {
+    function pageContent(data) {
       return {
-        '/about': {
-          eyebrow: 'About Browsify',
-          title: 'A browser shell that stays focused',
-          intro: 'Browsify is a small desktop browser built with Rust and WebKit. It keeps the browsing shell simple, fast to understand, and easy to customize without layering on heavyweight services.',
-          highlightsTitle: 'What Browsify focuses on',
-          highlightsCopy: 'A short list of browser features, polished enough to feel intentional.',
+        "/about": {
+          eyebrow: "About Browsify",
+          title: "A browser shell that stays focused",
+          intro: "Browsify is a small desktop browser built with Rust and WebKit. It aims to feel designed and personal without inflating into a giant platform.",
+          metrics: [
+            ["Scope", "Lean", "Tabs, bookmarks, settings, and internal pages stay front and center."],
+            ["Runtime", "Rust", "The app shell is native while the browser UI stays flexible with web technologies."],
+            ["Design", "Intentional", "The redesign favors bold hierarchy and polish over utility-page blandness."],
+          ],
+          highlightsTitle: "What Browsify focuses on",
+          highlightsCopy: "A short list of browser priorities, polished enough to feel deliberate.",
           highlights: [
             {
-              title: 'Lightweight core',
-              description: 'Tabs, bookmarks, built-in pages, and browser chrome customization stay front and center.'
+              eyebrow: "Lightweight core",
+              title: "Keep the useful pieces close",
+              description: "The app focuses on navigation, tab context, bookmarks, and internal pages that feel like part of the browser.",
             },
             {
-              title: 'Native shell',
-              description: 'Rust handles the app shell while Wry and WebKit render the web content inside it.'
+              eyebrow: "Native shell",
+              title: "Rust on the outside, web on the inside",
+              description: "Wry and WebKit render the content while Rust keeps the browser frame responsive and understandable.",
             },
             {
-              title: 'Internal pages that match',
-              description: 'Settings, bookmarks, and information pages all share the same theme tokens and density modes.'
-            }
+              eyebrow: "Personal feel",
+              title: "Customization without bloat",
+              description: "Themes, density, and start page controls add character without introducing a large framework or account layer.",
+            },
           ],
-          detailsTitle: 'How the browser stays small',
-          detailsCopy: 'Browsify is opinionated about doing a few things well instead of becoming a full platform.',
+          detailsTitle: "How the browser stays small",
+          detailsCopy: "Browsify does a few browser things well instead of trying to become an everything platform.",
           details: [
             {
-              heading: 'What is built in',
+              heading: "What is built in",
               paragraphs: [
-                'Browsify includes a customizable start page, a bookmark library, lightweight ad blocking, keyboard shortcuts, and a themed browser chrome.'
+                "Browsify includes a redesigned start page, bookmark library, settings surface, themed internal pages, keyboard shortcuts, and lightweight ad blocking.",
               ],
               items: [
-                'Four built-in themes with compact and cozy density modes.',
-                'A start page you can simplify down to the cards you actually want.',
-                'Native-feeling internal pages instead of plain utility screens.'
-              ]
+                "Four visual themes that keep the same persistence model.",
+                "Compact and cozy density modes that now affect real chrome height.",
+                "Internal routes that feel integrated instead of bolted on.",
+              ],
             },
             {
-              heading: 'What it is not trying to be',
+              heading: "What it is not trying to be",
               paragraphs: [
-                'Browsify is not aiming to be a large sync platform with accounts, cloud layers, or a long list of background services. The goal is a browser that feels personal and understandable.'
-              ]
-            }
-          ]
+                "Browsify is not trying to ship sync, accounts, sidebars, downloads UI, or a giant suite of background services. The point is clarity, not maximal scope.",
+              ],
+            },
+          ],
         },
-        '/privacy': {
-          eyebrow: 'Privacy',
-          title: 'Local-first by default',
-          intro: 'Browsify keeps its own footprint small. Settings and bookmarks stay on your machine, and the app does not add a built-in account system or telemetry layer of its own.',
-          highlightsTitle: 'Privacy at a glance',
-          highlightsCopy: 'The browser can stay minimal, but the web still has its own rules.',
+        "/privacy": {
+          eyebrow: "Privacy",
+          title: "Local first by default",
+          intro: "Browsify keeps its own footprint small. Settings and bookmarks stay on your machine, and the browser shell does not add a built-in account or telemetry layer.",
+          metrics: [
+            ["Storage", "Local", "Settings and bookmark data stay in the local app config directory."],
+            ["Accounts", "None", "There is no profile sync or sign-in flow built into the shell."],
+            ["Limits", "Real", "Websites still run their own scripts, cookies, and analytics."],
+          ],
+          highlightsTitle: "Privacy at a glance",
+          highlightsCopy: "The shell stays minimal, but the web still brings its own behavior.",
           highlights: [
             {
-              title: 'Saved locally',
-              description: 'Settings and bookmarks are stored in the local app config directory on your device.'
+              eyebrow: "Saved locally",
+              title: "Preferences stay on device",
+              description: "Homepage, search engine, theme, density, start page controls, and bookmark data are stored on your machine.",
             },
             {
-              title: 'No built-in sign-in',
-              description: 'Browsify does not ship with profile sync, account login, or bundled analytics dashboards.'
+              eyebrow: "No built-in sign-in",
+              title: "No platform account layer",
+              description: "Browsify does not bundle sync profiles, cloud account screens, or telemetry dashboards of its own.",
             },
             {
-              title: 'Sites still matter',
-              description: 'Pages you visit can still use cookies, scripts, and their own tracking or analytics tools.'
-            }
+              eyebrow: "Sites still matter",
+              title: "The browser cannot erase the open web",
+              description: "Pages you visit can still use cookies, trackers, and scripts depending on how those sites behave.",
+            },
           ],
-          detailsTitle: 'What Browsify stores and what it cannot hide',
-          detailsCopy: 'A simple browser can reduce surface area, but it cannot rewrite how the open web behaves.',
+          detailsTitle: "What Browsify stores and what it cannot hide",
+          detailsCopy: "A focused browser can reduce surface area, but it does not rewrite how websites work.",
           details: [
             {
-              heading: 'Stored by the app',
+              heading: "Stored by the app",
               items: [
-                'Homepage, search engine, ad blocking, theme, and start-page settings.',
-                'Your bookmark list and bookmark titles.',
-                'Temporary in-memory tab state while the app is running.'
-              ]
+                "Homepage, search engine, ad blocking, theme, and density settings.",
+                "Start page layout preferences and bookmark layout choice.",
+                "Bookmark titles, URLs, and saved timestamps.",
+              ],
             },
             {
-              heading: 'Important limits',
+              heading: "Important limits",
               paragraphs: [
-                'Browsify can block common ad hosts with its built-in rules, but it does not promise full anonymity or complete tracker removal.',
-                'Your privacy also depends on the websites you open, the search engine you choose, and the network environment you are using.'
-              ]
-            }
-          ]
+                "Browsify blocks a built-in list of common ad hosts, but it is not a full privacy suite or anonymity layer.",
+                "Your search engine, the websites you visit, and the network you are on still shape the privacy story around any browsing session.",
+              ],
+            },
+          ],
         },
-        '/creator': {
-          eyebrow: 'Creator',
+        "/creator": {
+          eyebrow: "Creator",
           title: `Built by ${data.creator_name}`,
-          intro: `Browsify is created by ${data.creator_name} (${data.creator_handle}), with a focus on making a browser shell that feels clean, hackable, and pleasant to use without getting bloated.`,
-          highlightsTitle: 'What guides the project',
-          highlightsCopy: 'The creator page is really about the product instincts behind Browsify.',
+          intro: `Browsify is created by ${data.creator_name} (${data.creator_handle}), with a focus on making a browser shell that feels clean, personal, and readable all the way down to the code.`,
+          metrics: [
+            ["Author", data.creator_name, "The project reflects one clear point of view instead of a committee feel."],
+            ["Approach", "Hands on", "The browser shell and internal pages are meant to stay easy to evolve."],
+            ["Taste", "Custom", "The redesign leans into personality rather than settling for generic browser chrome."],
+          ],
+          highlightsTitle: "What guides the project",
+          highlightsCopy: "The creator page is really about the product instincts behind Browsify.",
           highlights: [
             {
-              title: 'Small by choice',
-              description: 'The project is scoped to stay understandable and fast to iterate on.'
+              eyebrow: "Small by choice",
+              title: "Stay understandable",
+              description: "The project is scoped so it can keep shipping polish instead of vanishing under feature sprawl.",
             },
             {
-              title: 'Rust first',
-              description: 'Native windowing and browser behavior are driven from Rust, with web technologies for the browser UI.'
+              eyebrow: "Rust first",
+              title: "Native shell, flexible UI",
+              description: "Rust owns the app frame while web technologies keep the browser chrome and internal pages expressive.",
             },
             {
-              title: 'Custom over generic',
-              description: 'Browsify leans toward a browser experience that feels personal rather than interchangeable.'
-            }
+              eyebrow: "Custom over generic",
+              title: "A browser should feel intentional",
+              description: "Even a lightweight browser can still have a distinctive point of view and a sense of craft.",
+            },
           ],
-          detailsTitle: 'Why build a browser like this',
-          detailsCopy: 'A focused browser project can double as a useful tool and a clear codebase you can keep evolving.',
+          detailsTitle: "Why build a browser like this",
+          detailsCopy: "A focused browser project can be both a useful tool and a codebase you can keep refining.",
           details: [
             {
-              heading: 'Project direction',
+              heading: "Project direction",
               paragraphs: [
-                `${data.creator_name} is shaping Browsify around speed, clarity, and a browser experience that keeps the useful pieces close at hand.`,
-                'That means adding thoughtful customization, improving keyboard flow, and keeping the browser internals readable enough to keep refining.'
-              ]
+                `${data.creator_name} is shaping Browsify around speed, clarity, and a browser experience that keeps the right controls close at hand.`,
+                "That means more polish in navigation, stronger internal pages, and chrome that feels finished instead of purely functional.",
+              ],
             },
             {
-              heading: 'The idea behind Browsify',
+              heading: "The idea behind Browsify",
               items: [
-                'A lightweight desktop browser should still feel designed, not stripped down.',
-                'Internal pages should look like part of the browser, not an afterthought.',
-                'Customization should add personality without adding heavy dependencies.'
-              ]
-            }
-          ]
-        }
+                "A lightweight browser should still feel designed, not stripped down.",
+                "Internal pages should look like part of the product, not an afterthought.",
+                "Customization should add personality without adding heavy dependencies.",
+              ],
+            },
+          ],
+        },
       };
+    }
+
+    function metricCard(label, value, detail) {
+      const card = el("article", "stat-card");
+      card.appendChild(el("span", "stat-label", label));
+      card.appendChild(el("strong", "stat-value", value));
+      card.appendChild(el("p", "", detail));
+      return card;
     }
 
     function infoCard(item, activePath) {
-      const card = document.createElement('article');
-      card.className = 'info-card';
-
-      const eyebrow = document.createElement('p');
-      eyebrow.className = 'eyebrow';
-      eyebrow.textContent = item.eyebrow;
-
-      const title = document.createElement('strong');
-      title.textContent = item.title;
-
-      const copy = document.createElement('p');
-      copy.textContent = item.description;
-
-      card.appendChild(eyebrow);
-      card.appendChild(title);
-      card.appendChild(copy);
+      const card = el("article", "insight-card");
+      card.appendChild(el("p", "eyebrow", item.eyebrow));
+      card.appendChild(el("strong", "", item.title));
+      card.appendChild(el("p", "", item.description));
 
       if (item.path === activePath) {
-        const pill = document.createElement('div');
-        pill.className = 'pill';
-        pill.textContent = 'Currently open';
-        card.appendChild(pill);
+        card.appendChild(el("span", "pill", "Currently open"));
         return card;
       }
 
-      if (!item.path || !item.button) {
-        return card;
+      if (item.button) {
+        const actions = el("div", "card-actions");
+        actions.appendChild(button(item.button, "secondary", () => send("open-url", { url: internalUrl(item.path) })));
+        card.appendChild(actions);
       }
 
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.className = 'secondary';
-      button.textContent = item.button;
-      button.addEventListener('click', () => send('open-url', { url: internalUrl(item.path) }));
-      card.appendChild(button);
       return card;
     }
 
     function detailCard(entry) {
-      const card = document.createElement('article');
-      card.className = 'article-card';
-
-      const heading = document.createElement('h3');
-      heading.textContent = entry.heading;
-      card.appendChild(heading);
+      const card = el("article", "article-card");
+      card.appendChild(el("h3", "", entry.heading));
 
       (entry.paragraphs || []).forEach((paragraph) => {
-        const text = document.createElement('p');
-        text.textContent = paragraph;
-        card.appendChild(text);
+        card.appendChild(el("p", "", paragraph));
       });
 
-      if (entry.items?.length) {
-        const list = document.createElement('ul');
-        list.className = 'detail-list';
+      if (entry.items && entry.items.length) {
+        const list = el("ul", "detail-list");
         entry.items.forEach((item) => {
-          const row = document.createElement('li');
-          row.textContent = item;
-          list.appendChild(row);
+          list.appendChild(el("li", "", item));
         });
         card.appendChild(list);
       }
@@ -298,38 +290,40 @@
     }
 
     function renderPage(data) {
-      const path = currentPath();
-      const page = infoPages(data)[path] || infoPages(data)['/about'];
+      const activePath = currentPath();
+      const page = pageContent(data)[activePath] || pageContent(data)["/about"];
 
-      document.title = titleForPath(path);
-      document.getElementById('page-eyebrow').textContent = page.eyebrow;
-      document.getElementById('page-title').textContent = page.title;
-      document.getElementById('page-intro').textContent = page.intro;
-      document.getElementById('highlights-title').textContent = page.highlightsTitle;
-      document.getElementById('highlights-copy').textContent = page.highlightsCopy;
-      document.getElementById('details-title').textContent = page.detailsTitle;
-      document.getElementById('details-copy').textContent = page.detailsCopy;
+      document.title = page.title;
+      document.getElementById("page-eyebrow").textContent = page.eyebrow;
+      document.getElementById("page-title").textContent = page.title;
+      document.getElementById("page-intro").textContent = page.intro;
+      document.getElementById("highlights-title").textContent = page.highlightsTitle;
+      document.getElementById("highlights-copy").textContent = page.highlightsCopy;
+      document.getElementById("details-title").textContent = page.detailsTitle;
+      document.getElementById("details-copy").textContent = page.detailsCopy;
 
-      const highlights = document.getElementById('highlight-grid');
-      highlights.innerHTML = '';
-      page.highlights.forEach((item) => {
-        highlights.appendChild(infoCard({
-          eyebrow: 'Highlight',
-          title: item.title,
-          description: item.description,
-        }, ''));
+      const metrics = document.getElementById("hero-metrics");
+      metrics.innerHTML = "";
+      page.metrics.forEach(([label, value, detail]) => {
+        metrics.appendChild(metricCard(label, value, detail));
       });
 
-      const details = document.getElementById('detail-grid');
-      details.innerHTML = '';
+      const highlights = document.getElementById("highlight-grid");
+      highlights.innerHTML = "";
+      page.highlights.forEach((item) => {
+        highlights.appendChild(infoCard(item, ""));
+      });
+
+      const details = document.getElementById("detail-grid");
+      details.innerHTML = "";
       page.details.forEach((entry) => {
         details.appendChild(detailCard(entry));
       });
 
-      const more = document.getElementById('more-grid');
-      more.innerHTML = '';
+      const more = document.getElementById("more-grid");
+      more.innerHTML = "";
       INFO_LINKS.forEach((item) => {
-        more.appendChild(infoCard(item, path));
+        more.appendChild(infoCard(item, activePath));
       });
     }
 
@@ -337,18 +331,13 @@
       populate(data) {
         applyAppearance(data.appearance);
         renderPage(data);
-      }
+      },
     };
 
-    document.title = titleForPath(currentPath());
-    document.getElementById('open-start-btn').addEventListener('click', () => {
-      send('open-url', { url: internalUrl('/start') });
-    });
-    document.getElementById('open-settings-btn').addEventListener('click', () => {
-      send('open-url', { url: internalUrl('/settings') });
-    });
+    document.getElementById("open-start-btn").addEventListener("click", () => send("open-url", { url: internalUrl("/start") }));
+    document.getElementById("open-settings-btn").addEventListener("click", () => send("open-url", { url: internalUrl("/settings") }));
 
-    send('request-info-page');
+    send("request-info-page");
   </script>
 </body>
 </html>
