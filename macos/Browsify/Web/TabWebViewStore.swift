@@ -16,7 +16,7 @@ final class TabWebViewStore: ObservableObject {
         configuration.userContentController.addUserScript(
             WKUserScript(source: PageScripts.bootstrap, injectionTime: .atDocumentStart, forMainFrameOnly: false)
         )
-        if let list = ContentBlocker.shared.ruleList {
+        if let list = ContentBlockerStore.shared.ruleList {
             configuration.userContentController.add(list)
         }
         let webView = WKWebView(frame: .zero, configuration: configuration)
@@ -44,7 +44,7 @@ final class TabWebViewStore: ObservableObject {
     func updateContentBlocking(enabled: Bool) {
         for webView in views.values {
             webView.configuration.userContentController.removeAllContentRuleLists()
-            if enabled, let list = ContentBlocker.shared.ruleList {
+            if enabled, let list = ContentBlockerStore.shared.ruleList {
                 webView.configuration.userContentController.add(list)
             }
         }
@@ -94,17 +94,14 @@ final class WebViewCoordinator: NSObject, WKNavigationDelegate {
     }
 }
 
-enum ContentBlocker {
-    static let shared = ContentBlockerStore()
-}
-
 @MainActor
 final class ContentBlockerStore {
+    static let shared = ContentBlockerStore()
     private(set) var ruleList: WKContentRuleList?
 
     func prepare() async {
         guard let json = try? AdBlockList.contentRuleListJSON() else { return }
-        let store = WKContentRuleListStore.default()
+        guard let store = WKContentRuleListStore.default() else { return }
         ruleList = try? await withCheckedThrowingContinuation { (continuation: CheckedContinuation<WKContentRuleList?, Error>) in
             store.compileContentRuleList(forIdentifier: "browsify-ads", encodedContentRuleList: json) { list, error in
                 if let error {

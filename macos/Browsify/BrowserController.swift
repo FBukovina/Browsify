@@ -62,7 +62,7 @@ final class BrowserController: ObservableObject {
         openTab(url: loadedSettings.homepage, activate: true)
         startAgentServer()
         Task {
-            await ContentBlocker.shared.prepare()
+            await ContentBlockerStore.shared.prepare()
             webViews.updateContentBlocking(enabled: settings.adblockEnabled)
         }
     }
@@ -191,8 +191,10 @@ final class BrowserController: ObservableObject {
         settings = next
         previewAppearance = nil
         persist()
-        Task { await ContentBlocker.shared.prepare() }
-        webViews.updateContentBlocking(enabled: settings.adblockEnabled)
+        Task {
+            await ContentBlockerStore.shared.prepare()
+            webViews.updateContentBlocking(enabled: settings.adblockEnabled)
+        }
     }
 
     func submitAddressBar() {
@@ -476,7 +478,7 @@ final class BrowserController: ObservableObject {
         do {
             try AppPaths.ensureApplicationSupport()
             try agentServer.start(path: AppPaths.agentSocket().path) { [weak self] line in
-                guard let self else { return Self.errorLine(id: nil, "browser is shutting down") }
+                guard let self else { return agentErrorLine(id: nil, "browser is shutting down") }
                 return await self.handleAgentLine(line)
             } onClientsChanged: { [weak self] count in
                 self?.agentClientCount = count
@@ -501,19 +503,15 @@ final class BrowserController: ObservableObject {
                 return try AgentRouter.encode(AgentRouter.failure(id: request.id, error))
             }
         } catch {
-            return Self.errorLine(id: nil, error.localizedDescription)
+            return agentErrorLine(id: nil, error.localizedDescription)
         }
     }
+}
 
-    private static func errorLine(id: JSONRPCID?, _ message: String) -> String {
-        (try? AgentRouter.encode(AgentRouter.failure(id: id, .failed(message)))) ?? "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32000,\"message\":\"failed\"}}\n"
-    }
+private func agentErrorLine(id: JSONRPCID?, _ message: String) -> String {
+    (try? AgentRouter.encode(AgentRouter.failure(id: id, .failed(message)))) ?? "{\"jsonrpc\":\"2.0\",\"error\":{\"code\":-32000,\"message\":\"failed\"}}\n"
 }
 
 extension Notification.Name {
     static let browsifyFocusAddressBar = Notification.Name("browsifyFocusAddressBar")
-}
-
-extension JSONRPCError: LocalizedError {
-    public var errorDescription: String? { message }
 }

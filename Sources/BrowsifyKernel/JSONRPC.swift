@@ -59,7 +59,7 @@ public struct JSONRPCResponse: Codable, Equatable, Sendable {
     }
 }
 
-public struct JSONRPCError: Codable, Equatable, Sendable, Error {
+public struct JSONRPCError: Codable, Equatable, Sendable, Error, LocalizedError {
     public var code: Int
     public var message: String
 
@@ -67,6 +67,8 @@ public struct JSONRPCError: Codable, Equatable, Sendable, Error {
         self.code = code
         self.message = message
     }
+
+    public var errorDescription: String? { message }
 
     public static func invalidRequest(_ message: String) -> JSONRPCError {
         JSONRPCError(code: -32600, message: message)
