@@ -24,7 +24,7 @@ cask "browsify" do
 
   url "${DOWNLOAD_URL}"
   name "Browsify"
-  desc "Lightweight macOS browser shell built with Rust and WebKit"
+  desc "Native macOS browser with a WebKit renderer and a local agent kernel"
   homepage "${HOMEPAGE_URL}"
 
   livecheck do
@@ -32,7 +32,7 @@ cask "browsify" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :monterey"
+  depends_on macos: ">= :ventura"
 
   app "Browsify.app"
 

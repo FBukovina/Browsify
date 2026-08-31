@@ -4,7 +4,8 @@ cask "browsify" do
 
   url "https://github.com/filipbukovina/Browsify/releases/latest/download/Browsify-macos-universal.zip"
   name "Browsify"
-  desc "Lightweight macOS browser shell built with Rust and WebKit"
+  desc "Native macOS browser with a WebKit renderer and a local agent kernel"
+
   homepage "https://github.com/filipbukovina/Browsify"
 
   livecheck do
@@ -12,7 +13,7 @@ cask "browsify" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :monterey"
+  depends_on macos: ">= :ventura"
 
   app "Browsify.app"
 
