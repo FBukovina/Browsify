@@ -1,73 +1,100 @@
 # Browsify
 
-Browsify is a lightweight macOS browser shell built in Rust on top of WebKit via `wry`.
+Browsify is a native macOS browser. SwiftUI owns the chrome. WebKit (`WKWebView`) renders the web. A local agent kernel sits beside the human UI so AI agents can snapshot, act, and follow policy without driving the mouse.
 
-## Features
+## What it is
 
-- WebKit-backed browsing on macOS
-- Tabbed browsing
-- Address bar and navigation controls
-- Settings page
-- Bookmarks page
-- Start page
-- Ad blocking using the `adblock` crate plus injected request blocking for common ad hosts
+- Native tabbed browsing on macOS 13+
+- Address bar, bookmarks, settings, and themed start pages in SwiftUI
+- WebKit content blocking for a built-in ad host list
+- Agent protocol over a Unix socket: observe, act, receipts, allowlists
 
-## Platform Support
+It is not a new HTML engine. Chromium and WebKit stay the renderers of the open web. Browsify is the Mac shell and the agent runtime around WebKit.
 
-Browsify currently targets macOS only. Windows and Linux support are intentionally out of scope for now.
+## Local development
 
-## Local Development
+Open the Xcode project (or the Swift package for kernel work):
 
 ```bash
-cargo run
+open macos/Browsify.xcodeproj
 ```
 
 ```bash
-cargo check
+swift test
 ```
 
-To create a local `.app` bundle after a release build:
+Build a release `.app`:
 
 ```bash
-cargo build --release
-./scripts/package-macos-app.sh target/release/Browsify
+./scripts/package-macos-app.sh
 ```
 
 That writes `dist/Browsify.app`.
 
-## GitHub And Homebrew
+Minimum system: macOS 13 Ventura.
 
-This repo is set up for a macOS release flow built around GitHub Releases plus a Homebrew Cask in `Casks/browsify.rb`.
+## Agent protocol
 
-1. Create the GitHub repository and add it as `origin`.
-2. If your final GitHub path is not `filipbukovina/Browsify`, regenerate the cask file:
+The app listens on:
 
-   ```bash
-   ./scripts/render-homebrew-cask.sh YOUR_GITHUB_USERNAME YOUR_REPO_NAME
-   ```
+```text
+~/Library/Application Support/Browsify/agent.sock
+```
 
-3. Commit and push the repo.
-4. Tag a release, for example:
+JSON-RPC 2.0, one object per line.
 
-   ```bash
-   git tag v0.1.0
-   git push origin main --tags
-   ```
+```json
+{"jsonrpc":"2.0","id":1,"method":"session.create","params":{"allowedHosts":["example.com"],"maxSteps":40}}
+{"jsonrpc":"2.0","id":2,"method":"page.navigate","params":{"url":"https://example.com"}}
+{"jsonrpc":"2.0","id":3,"method":"page.snapshot"}
+{"jsonrpc":"2.0","id":4,"method":"page.act","params":{"type":"click","ref":"e12"}}
+{"jsonrpc":"2.0","id":5,"method":"session.trace"}
+```
 
-5. The GitHub Actions workflow builds a universal macOS app bundle and uploads `Browsify-macos-universal.zip` to the GitHub Release.
+Useful methods:
 
-Once the repo is pushed, users can install from your tap with:
+| Method | Role |
+| --- | --- |
+| `session.create` | Reset budget and optional policy |
+| `policy.set` | Allowlist / blocklist / step budget |
+| `tabs.list` / `tab.create` / `tab.close` / `tab.activate` | Tab control |
+| `page.navigate` / `page.reload` / `page.back` / `page.forward` | Navigation |
+| `page.snapshot` | Accessibility-ish refs (`e1`, `e2`, …) |
+| `page.act` | `click`, `type`, `select`, `hover`, `press` |
+| `session.trace` | Audit log of steps and denials |
+
+Default policy denies `file:` URLs and downloads. Ad hosts from the built-in list are blocked. Snapshot refs are role + name, not CSS.
+
+Example:
 
 ```bash
-brew tap YOUR_GITHUB_USERNAME/YOUR_REPO_NAME https://github.com/YOUR_GITHUB_USERNAME/YOUR_REPO_NAME
+printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"page.snapshot"}' \
+  | nc -U "$HOME/Library/Application Support/Browsify/agent.sock"
+```
+
+Settings and bookmarks stay compatible with the previous Rust shell (`settings.json`, `bookmarks.json` in Application Support).
+
+## GitHub and Homebrew
+
+1. Tag a release, for example `v0.2.0`.
+2. GitHub Actions archives a universal `Browsify.app` and uploads `Browsify-macos-universal.zip`.
+3. Install from your tap:
+
+```bash
+brew tap FBukovina/Browsify https://github.com/FBukovina/Browsify
 brew install --cask browsify
 ```
 
-Because the cask uses the GitHub "latest release" asset URL, you do not need to update a checksum on every release.
+If the GitHub path is not `filipbukovina/Browsify`, regenerate the cask:
 
-## Notes
+```bash
+./scripts/render-homebrew-cask.sh YOUR_GITHUB_USERNAME YOUR_REPO_NAME
+```
 
-- Internal pages are served through the custom `browsify://app/...` protocol.
-- Settings and bookmarks are stored in your config directory under `Browsify/`.
-- Ad blocking currently targets common ad hosts and top-level blocked navigations.
-- The bundled app is unsigned and not notarized right now, so macOS may show a first-launch warning until you add Developer ID signing and notarization.
+The bundled app is unsigned and not notarized, so macOS may show a first-launch warning until Developer ID signing is added.
+
+## Layout
+
+- `macos/Browsify` — native SwiftUI app
+- `Sources/BrowsifyKernel` — settings, policy, JSON-RPC, snapshots (no AppKit)
+- `legacy/wry-shell` — previous Rust + wry prototype

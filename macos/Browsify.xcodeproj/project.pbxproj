@@ -1,0 +1,379 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		000000000000000000000096 /* BrowsifyApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000064 /* BrowsifyApp.swift */; };
+		000000000000000000000097 /* BrowserController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000065 /* BrowserController.swift */; };
+		000000000000000000000098 /* BrowserTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000066 /* BrowserTab.swift */; };
+		000000000000000000000099 /* BrowserRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000067 /* BrowserRootView.swift */; };
+		00000000000000000000009A /* ChromeHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000068 /* ChromeHeaderView.swift */; };
+		00000000000000000000009B /* TabWebViewStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000069 /* TabWebViewStore.swift */; };
+		00000000000000000000009C /* PageWebView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006A /* PageWebView.swift */; };
+		00000000000000000000009D /* PageScripts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006B /* PageScripts.swift */; };
+		00000000000000000000009E /* AgentSocketServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006C /* AgentSocketServer.swift */; };
+		00000000000000000000009F /* BrowsifyTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006D /* BrowsifyTheme.swift */; };
+		0000000000000000000000A0 /* PageChrome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006E /* PageChrome.swift */; };
+		0000000000000000000000A1 /* StartPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000006F /* StartPageView.swift */; };
+		0000000000000000000000A2 /* SettingsPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000070 /* SettingsPageView.swift */; };
+		0000000000000000000000A3 /* BookmarksPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000071 /* BookmarksPageView.swift */; };
+		0000000000000000000000A4 /* InfoPageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000072 /* InfoPageView.swift */; };
+		0000000000000000000000A5 /* BrowserCommands.swift in Sources */ = {isa = PBXBuildFile; fileRef = 000000000000000000000073 /* BrowserCommands.swift */; };
+		00000000000000000000001B /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001A /* Assets.xcassets */; };
+		00000000000000000000001F /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001C /* SwiftUI.framework */; };
+		000000000000000000000020 /* WebKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001D /* WebKit.framework */; };
+		000000000000000000000021 /* AppKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 00000000000000000000001E /* AppKit.framework */; };
+		000000000000000000000022 /* BrowsifyKernel in Frameworks */ = {isa = PBXBuildFile; productRef = 000000000000000000000017 /* BrowsifyKernel */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXFileReference section */
+		000000000000000000000064 /* BrowsifyApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowsifyApp.swift; sourceTree = "<group>"; };
+		000000000000000000000065 /* BrowserController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserController.swift; sourceTree = "<group>"; };
+		000000000000000000000066 /* BrowserTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserTab.swift; sourceTree = "<group>"; };
+		000000000000000000000067 /* BrowserRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserRootView.swift; sourceTree = "<group>"; };
+		000000000000000000000068 /* ChromeHeaderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChromeHeaderView.swift; sourceTree = "<group>"; };
+		000000000000000000000069 /* TabWebViewStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TabWebViewStore.swift; sourceTree = "<group>"; };
+		00000000000000000000006A /* PageWebView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageWebView.swift; sourceTree = "<group>"; };
+		00000000000000000000006B /* PageScripts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageScripts.swift; sourceTree = "<group>"; };
+		00000000000000000000006C /* AgentSocketServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AgentSocketServer.swift; sourceTree = "<group>"; };
+		00000000000000000000006D /* BrowsifyTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowsifyTheme.swift; sourceTree = "<group>"; };
+		00000000000000000000006E /* PageChrome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageChrome.swift; sourceTree = "<group>"; };
+		00000000000000000000006F /* StartPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartPageView.swift; sourceTree = "<group>"; };
+		000000000000000000000070 /* SettingsPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsPageView.swift; sourceTree = "<group>"; };
+		000000000000000000000071 /* BookmarksPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BookmarksPageView.swift; sourceTree = "<group>"; };
+		000000000000000000000072 /* InfoPageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoPageView.swift; sourceTree = "<group>"; };
+		000000000000000000000073 /* BrowserCommands.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrowserCommands.swift; sourceTree = "<group>"; };
+		000000000000000000000006 /* Browsify.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Browsify.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		000000000000000000000018 /* Browsify.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = Browsify.entitlements; sourceTree = "<group>"; };
+		000000000000000000000019 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		00000000000000000000001A /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		00000000000000000000001C /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
+		00000000000000000000001D /* WebKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WebKit.framework; path = System/Library/Frameworks/WebKit.framework; sourceTree = SDKROOT; };
+		00000000000000000000001E /* AppKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = AppKit.framework; path = System/Library/Frameworks/AppKit.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		000000000000000000000005 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000001F /* SwiftUI.framework in Frameworks */,
+				000000000000000000000020 /* WebKit.framework in Frameworks */,
+				000000000000000000000021 /* AppKit.framework in Frameworks */,
+				000000000000000000000022 /* BrowsifyKernel in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		000000000000000000000007 = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000008 /* Browsify */,
+				000000000000000000000009 /* Products */,
+				00000000000000000000001C /* SwiftUI.framework */,
+				00000000000000000000001D /* WebKit.framework */,
+				00000000000000000000001E /* AppKit.framework */,
+			);
+			sourceTree = "<group>";
+		};
+		000000000000000000000008 /* Browsify */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000064 /* BrowsifyApp.swift */,
+				000000000000000000000065 /* BrowserController.swift */,
+				000000000000000000000066 /* BrowserTab.swift */,
+				00000000000000000000000A /* Chrome */,
+				00000000000000000000000B /* Web */,
+				00000000000000000000000C /* Agent */,
+				00000000000000000000000D /* Theme */,
+				00000000000000000000000E /* Pages */,
+				00000000000000000000000F /* Menus */,
+				00000000000000000000001A /* Assets.xcassets */,
+				000000000000000000000019 /* Info.plist */,
+				000000000000000000000018 /* Browsify.entitlements */,
+			);
+			path = Browsify;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000A /* Chrome */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000067 /* BrowserRootView.swift */,
+				000000000000000000000068 /* ChromeHeaderView.swift */,
+			);
+			path = Chrome;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000B /* Web */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000069 /* TabWebViewStore.swift */,
+				00000000000000000000006A /* PageWebView.swift */,
+				00000000000000000000006B /* PageScripts.swift */,
+			);
+			path = Web;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000C /* Agent */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000006C /* AgentSocketServer.swift */,
+			);
+			path = Agent;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000D /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000006D /* BrowsifyTheme.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000E /* Pages */ = {
+			isa = PBXGroup;
+			children = (
+				00000000000000000000006E /* PageChrome.swift */,
+				00000000000000000000006F /* StartPageView.swift */,
+				000000000000000000000070 /* SettingsPageView.swift */,
+				000000000000000000000071 /* BookmarksPageView.swift */,
+				000000000000000000000072 /* InfoPageView.swift */,
+			);
+			path = Pages;
+			sourceTree = "<group>";
+		};
+		00000000000000000000000F /* Menus */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000073 /* BrowserCommands.swift */,
+			);
+			path = Menus;
+			sourceTree = "<group>";
+		};
+		000000000000000000000009 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				000000000000000000000006 /* Browsify.app */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		000000000000000000000002 /* Browsify */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 000000000000000000000015 /* Build configuration list for PBXNativeTarget "Browsify" */;
+			buildPhases = (
+				000000000000000000000003 /* Sources */,
+				000000000000000000000005 /* Frameworks */,
+				000000000000000000000004 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Browsify;
+			packageProductDependencies = (
+				000000000000000000000017 /* BrowsifyKernel */,
+			);
+			productName = Browsify;
+			productReference = 000000000000000000000006 /* Browsify.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		000000000000000000000001 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1500;
+				LastUpgradeCheck = 1500;
+				TargetAttributes = {
+					000000000000000000000002 = {
+						CreatedOnToolsVersion = 15.0;
+					};
+				};
+			};
+			buildConfigurationList = 000000000000000000000014 /* Build configuration list for PBXProject "Browsify" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 000000000000000000000007;
+			packageReferences = (
+				000000000000000000000016 /* XCLocalSwiftPackageReference ".." */,
+			);
+			productRefGroup = 000000000000000000000009 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				000000000000000000000002 /* Browsify */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		000000000000000000000004 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				00000000000000000000001B /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		000000000000000000000003 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				000000000000000000000096 /* BrowsifyApp.swift in Sources */,
+				000000000000000000000097 /* BrowserController.swift in Sources */,
+				000000000000000000000098 /* BrowserTab.swift in Sources */,
+				000000000000000000000099 /* BrowserRootView.swift in Sources */,
+				00000000000000000000009A /* ChromeHeaderView.swift in Sources */,
+				00000000000000000000009B /* TabWebViewStore.swift in Sources */,
+				00000000000000000000009C /* PageWebView.swift in Sources */,
+				00000000000000000000009D /* PageScripts.swift in Sources */,
+				00000000000000000000009E /* AgentSocketServer.swift in Sources */,
+				00000000000000000000009F /* BrowsifyTheme.swift in Sources */,
+				0000000000000000000000A0 /* PageChrome.swift in Sources */,
+				0000000000000000000000A1 /* StartPageView.swift in Sources */,
+				0000000000000000000000A2 /* SettingsPageView.swift in Sources */,
+				0000000000000000000000A3 /* BookmarksPageView.swift in Sources */,
+				0000000000000000000000A4 /* InfoPageView.swift in Sources */,
+				0000000000000000000000A5 /* BrowserCommands.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin XCBuildConfiguration section */
+		000000000000000000000010 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_TESTABILITY = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000011 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		000000000000000000000012 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Browsify/Browsify.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 0.2.0;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Browsify/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 0.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filipbukovina.browsify;
+				PRODUCT_NAME = Browsify;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		000000000000000000000013 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = Browsify/Browsify.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 0.2.0;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Browsify/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 0.2.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.filipbukovina.browsify;
+				PRODUCT_NAME = Browsify;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		000000000000000000000014 /* Build configuration list for PBXProject "Browsify" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000010 /* Debug */,
+				000000000000000000000011 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		000000000000000000000015 /* Build configuration list for PBXNativeTarget "Browsify" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				000000000000000000000012 /* Debug */,
+				000000000000000000000013 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		000000000000000000000016 /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		000000000000000000000017 /* BrowsifyKernel */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 000000000000000000000016 /* XCLocalSwiftPackageReference ".." */;
+			productName = BrowsifyKernel;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 000000000000000000000001 /* Project object */;
+}
